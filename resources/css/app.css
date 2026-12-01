@@ -1,11 +1,253 @@
-@import 'tailwindcss';
+/* ================================
+   VARIABLES GLOBALES
+================================ */
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+:root {
+    --bg-primary: #101114;
+    --bg-secondary: #191b21;
+    --bg-card: #20232b;
+    --bg-hover: #292d37;
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --text-primary: #f1f1f1;
+    --text-secondary: #a0a4af;
+
+    --accent: #8b5cf6;
+    --accent-hover: #7c3aed;
+
+    --danger: #ef4444;
+    --success: #22c55e;
+
+    --border: #30333d;
+
+    --radius: 12px;
+    --transition: 0.25s ease;
+}
+
+/* ================================
+   RESET ET BASE
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+#app {
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ================================
+   TITRES
+================================ */
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--text-primary);
+}
+
+/* ================================
+   PAGE LISTE DES JEUX
+================================ */
+
+ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+li {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform var(--transition),
+                border-color var(--transition),
+                background-color var(--transition);
+}
+
+li:hover {
+    transform: translateY(-5px);
+    background-color: var(--bg-hover);
+    border-color: var(--accent);
+}
+
+li a {
+    display: block;
+    padding: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+li a:hover {
+    color: var(--accent);
+}
+
+/* ================================
+   FICHE DÉTAILLÉE D'UN JEU
+================================ */
+
+article {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+article h1 {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+article p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+}
+
+article p:first-of-type {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: rgba(139, 92, 246, 0.15);
+    color: #b69aff;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* ================================
+   PAGE 404
+================================ */
+
+main {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+main h1 {
+    font-size: 3rem;
+    color: var(--danger);
+}
+
+main a {
+    margin-top: 15px;
+    padding: 12px 24px;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color var(--transition);
+}
+
+main a:hover {
+    background-color: var(--accent-hover);
+}
+
+/* ================================
+   CHARGEMENT ET MESSAGES
+================================ */
+
+p {
+    color: var(--text-secondary);
+}
+
+p[role="alert"] {
+    color: var(--danger);
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+/* ================================
+   CONNEXION UTILISATEUR
+================================ */
+
+#app > div:has(> span) {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px 40px;
+}
+
+#app > div > span {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: var(--success);
+    font-weight: 600;
+}
+
+#app > a[href="/connexion"] {
+    display: inline-block;
+    margin: 20px 40px;
+    padding: 10px 20px;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color var(--transition);
+}
+
+#app > a[href="/connexion"]:hover {
+    background-color: var(--accent-hover);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    ul {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        padding: 15px;
+    }
+
+    article {
+        margin: 20px 15px;
+        padding: 22px;
+    }
+
+    article h1 {
+        font-size: 1.8rem;
+    }
+
+    main h1 {
+        font-size: 2rem;
+    }
 }

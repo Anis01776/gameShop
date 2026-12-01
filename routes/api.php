@@ -20,3 +20,13 @@ Route::post('login', [SessionTokenController::class, 'store'])
 
 Route::post('logout', [SessionTokenController::class, 'destroy'])
     ->middleware('auth:sanctum');
+
+Route::get('me', function (Request $request) {
+    $user = $request->user();
+
+    return response()->json([
+        'user' => [
+            'name' => $user->name,
+        ],
+    ]);
+})->middleware('auth:sanctum');

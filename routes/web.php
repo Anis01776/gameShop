@@ -64,3 +64,7 @@ Route::post('/email/verification-notification', function (Request $request) {
     $request->user()->sendEmailVerificationNotification();
     return back()->with('status', 'Lien de vérification envoyé.');
 })->middleware(['auth', 'throttle:6,1'])->name('verification.send');
+
+Route::view('/app/{path?}', 'spa')
+    ->where('path', ".*")
+    ->name('spa');
