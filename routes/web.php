@@ -8,13 +8,10 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompteController;
+use App\Http\Controllers\PanierController;
 use App\Http\Middleware\EnsureManager;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
-
-Route::get('/', function () {
-    return view('welcome');
-});
 
 Route::post('/lang', function (Request $request) {
     $data = $request->validate(['locale' => ['required', Rule::in(['fr', 'en'])],]);
@@ -22,9 +19,7 @@ Route::post('/lang', function (Request $request) {
     $request->session()->put('locale', $data['locale']);
     return back();
 })->name('locale.update');
-
 Route::resource('jeux', JeuController::class)->parameters(['jeux' => 'jeu']);
-
 Route::get('/recherche/jeux', RechercheJeuxController::class)->name('recherche.jeux');
 
 Route::get('/inscription', [InscriptionController::class, 'create'])
@@ -68,3 +63,9 @@ Route::post('/email/verification-notification', function (Request $request) {
 Route::view('/app/{path?}', 'spa')
     ->where('path', ".*")
     ->name('spa');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/panier', [PanierController::class, 'index'])->name('panier.index');
+    Route::post('/panier/{jeu}', [PanierController::class, 'store'])->name('panier.store');
+    Route::delete('/panier/{panier}', [PanierController::class, 'destroy'])->name('panier.destroy');
+});

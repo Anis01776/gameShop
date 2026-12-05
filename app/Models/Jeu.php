@@ -22,4 +22,9 @@ class Jeu extends Model
     {
         return $this->hasMany(Avis::class, 'jeu_id');
     }
+
+    public function paniers(): HasMany
+    {
+        return $this->hasMany(Panier::class, 'jeu_id');
+    }
 }

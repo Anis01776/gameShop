@@ -56,4 +56,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Avis::class, 'user_id');
     }
+
+    public function paniers(): HasMany
+    {
+        return $this->hasMany(Panier::class, 'user_id');
+    }
 }
