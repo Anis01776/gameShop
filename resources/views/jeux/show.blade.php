@@ -3,23 +3,31 @@
 
 @section('content')
 
-@can('update',$jeu)
-<a href="{{ route('jeux.edit', $jeu) }}">Modifier</a>
-@endcan
+<div class="actions">
+    @can('update',$jeu)
+    <a class="btn btn-secondaire" href="{{ route('jeux.edit', $jeu) }}">Modifier</a>
+    @endcan
 
-@can('delete',$jeu)
-<form method="post" action="{{ route('jeux.destroy', $jeu) }}">
-    @csrf
-    @method('DELETE')
-    <button type="submit">Supprimer</button>
-</form>
-@endcan
+    @can('delete',$jeu)
+    <form method="post" action="{{ route('jeux.destroy', $jeu) }}">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn-danger">Supprimer</button>
+    </form>
+    @endcan
+
+    @auth
+    <form method="POST" action="{{ route('panier.store',$jeu) }}">
+        @csrf
+        <button type="submit">Ajouter au panier</button>
+    </form>
+    @endauth
+</div>
 
 @if ($jeu->image_path)
-<img src="{{ Storage::disk('public')->url($jeu->image_path) }}"
+<img class="jeu-image" src="{{ Storage::disk('public')->url($jeu->image_path) }}"
     alt="{{ $jeu->nomJeu }}">
 @endif
-
 
 <article>
     <h1>{{ $jeu->nomJeu }}</h1>
@@ -29,10 +37,9 @@
 <h2>Commentaires</h2>
 @forelse ($jeu->avis as $avis)
 <article>
-    <h3>{{ $avis->etoiles }}</h3>
+    <h3>{{ $avis->etoiles }} ★</h3>
     <p>{{ $avis->commentaire }}</p>
 </article>
-
 @empty
 <p>Aucun avis.</p>
 @endforelse

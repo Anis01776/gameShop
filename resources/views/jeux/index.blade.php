@@ -5,7 +5,7 @@
 <h1>Jeux publiés</h1>
 
 @can('create',App\Models\Jeu::class)
-<a href="{{route('jeux.create')}}">creer un jeu</a>
+<a class="btn" href="{{route('jeux.create')}}">Créer un jeu</a>
 @endcan
 
 
@@ -22,7 +22,7 @@
 
 <div class="jeux-grille">
     @forelse ($jeux as $jeu)
-    <article>
+    <article class="jeu-carte">
         <h2><a href="{{ route('jeux.show', $jeu) }}">{{ $jeu->nomJeu }}</a></h2>
     </article>
     @empty
