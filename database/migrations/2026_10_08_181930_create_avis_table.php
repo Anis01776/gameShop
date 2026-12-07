@@ -18,6 +18,8 @@ return new class extends Migration
             $table->integer('etoiles');
             $table->foreignId('jeu_id')->constrained('jeux')->cascadeOnDelete();
             $table->timestamps();
+
+            $table->unique(['user_id', 'jeu_id']);
         });
     }
 

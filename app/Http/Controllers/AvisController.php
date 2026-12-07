@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\EnregistrerAvisRequest;
+use App\Models\Avis;
+use App\Models\Jeu;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Http\RedirectResponse;
+
+class AvisController extends Controller
+{
+    public function store(EnregistrerAvisRequest $request, Jeu $jeu): RedirectResponse
+    {
+        Gate::authorize('create', [Avis::class, $jeu]);
+
+        $jeu->avis()->create([
+            ...$request->validated(),
+            'user_id' => $request->user()->id,
+        ]);
+
+        return redirect()->route('jeux.show', $jeu)
+            ->with('status', 'Avis cree');
+    }
+
+    public function update(EnregistrerAvisRequest $request, Avis $avis): RedirectResponse
+    {
+        Gate::authorize('update', $avis);
+
+        $avis->update($request->validated());
+
+        return redirect()->route('jeux.show', $avis->jeu_id)
+            ->with('status', 'Avis modifee');
+    }
+
+    public function destroy(Avis $avis): RedirectResponse
+    {
+        Gate::authorize('delete', $avis);
+        $avis->delete();
+
+        return redirect()->route('jeux.show', $avis->jeu_id)
+            ->with('status', 'Avis supprime');
+    }
+}
