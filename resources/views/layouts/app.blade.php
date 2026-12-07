@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="{{ app()->getLocale() }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Jeux')</title>
+    <title>@yield('title', __('interface.games'))</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
     @stack('scripts')
 </head>
@@ -16,29 +16,29 @@
         <nav class="nav-links">
             <form class="lang-form" method="post" action="{{ route('locale.update') }}">
                 @csrf
-                <label for="locale">Langue</label>
+                <label for="locale">{{ __('interface.language') }}</label>
                 <select id="locale" name="locale">
                     <option value="fr" @selected(app()->getLocale() === 'fr')>Français</option>
                     <option value="en" @selected(app()->getLocale() === 'en')>English</option>
                 </select>
-                <button type="submit" class="btn-secondaire">Changer langue</button>
+                <button type="submit" class="btn-secondaire">{{ __('interface.change_language') }}</button>
             </form>
 
             @auth
-            <a href="{{ route('account.show') }}">Mon compte</a>
+            <a href="{{ route('account.show') }}">{{ __('interface.account') }}</a>
 
             <a href="{{ route('panier.index') }}" class="panier-lien">
-                <img src="{{ asset('images/panier.svg') }}" alt="Panier" width="24">
+                <img src="{{ asset('images/panier.svg') }}" alt="{{ __('interface.cart') }}" width="24">
                 <span>{{ auth()->user()->paniers()->count() }}</span>
             </a>
 
             <form class="inline-form" method="post" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="btn-secondaire">Se déconnecter</button>
+                <button type="submit" class="btn-secondaire">{{ __('interface.logout') }}</button>
             </form>
             @else
-            <a href="{{ route('login') }}">Connexion</a>
-            <a href="{{ route('register') }}" class="btn">Inscription</a>
+            <a href="{{ route('login') }}">{{ __('interface.login') }}</a>
+            <a href="{{ route('register') }}" class="btn">{{ __('interface.register') }}</a>
             @endauth
         </nav>
     </header>

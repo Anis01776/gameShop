@@ -5,26 +5,26 @@
 
 <div class="actions">
     @can('update',$jeu)
-    <a class="btn btn-secondaire" href="{{ route('jeux.edit', $jeu) }}">Modifier</a>
+    <a class="btn btn-secondaire" href="{{ route('jeux.edit', $jeu) }}">{{ __('interface.edit') }}</a>
     @endcan
 
     @can('delete',$jeu)
     <form method="post" action="{{ route('jeux.destroy', $jeu) }}">
         @csrf
         @method('DELETE')
-        <button type="submit" class="btn-danger">Supprimer</button>
+        <button type="submit" class="btn-danger">{{ __('interface.delete') }}</button>
     </form>
     @endcan
 
     @auth
     @if ($boutique)
-    <a href="{{ route('account.show') }}">Jeu achete</a>
+    <a href="{{ route('account.show') }}">{{ __('interface.game_purchased') }}</a>
     @elseif ($panier)
-    <a href="{{ route('panier.index') }}">Jeu dans le panier</a>
+    <a href="{{ route('panier.index') }}">{{ __('interface.game_in_cart') }}</a>
     @else
     <form method="POST" action="{{ route('panier.store',$jeu) }}">
         @csrf
-        <button type="submit">Ajouter au panier</button>
+        <button type="submit">{{ __('interface.add_to_cart') }}</button>
     </form>
     @endif
     @endauth
@@ -40,19 +40,19 @@
     <p>{{ $jeu->description }}</p>
 </article>
 
-<h2>Commentaires</h2>
+<h2>{{ __('interface.comments') }}</h2>
 @can('create', [App\Models\Avis::class,$jeu])
 <details>
-    <summary>Ajouter un commentaire</summary>
+    <summary>{{ __('interface.add_comment') }}</summary>
     <form method="POST" action="{{ route('avis.store',$jeu) }}">
         @csrf
-        <select name="etoiles" required>
+        <select name="etoiles" aria-label="{{ __('interface.rating') }}" required>
             @for ($i = 5; $i >= 0; $i--)
             <option value="{{$i}}">{{$i}}</option>
             @endfor
         </select>
-        <textarea name="commentaire" minlength="2" maxlength="255" required></textarea>
-        <button type="submit">Publier</button>
+        <textarea name="commentaire" aria-label="{{ __('interface.comment') }}" minlength="2" maxlength="255" required></textarea>
+        <button type="submit">{{ __('interface.publish') }}</button>
     </form>
 </details>
 @endcan
@@ -68,17 +68,17 @@
 
     @can('update',$avis)
     <details>
-        <summary>Modifier</summary>
+        <summary>{{ __('interface.edit') }}</summary>
         <form method="POST" action="{{ route('avis.update',$avis) }}">
             @csrf
             @method('PUT')
-            <select name="etoiles" required>
+            <select name="etoiles" aria-label="{{ __('interface.rating') }}" required>
                 @for ($i = 5; $i >= 0; $i--)
                 <option value="{{ $i }}" @selected($avis->etoiles == $i)>{{ $i }} ★</option>
                 @endfor
             </select>
-            <textarea name="commentaire" minlength="2" maxlength="255" required>{{ $avis->commentaire }}</textarea>
-            <button type="submit">Enregistrer</button>
+            <textarea name="commentaire" aria-label="{{ __('interface.comment') }}" minlength="2" maxlength="255" required>{{ $avis->commentaire }}</textarea>
+            <button type="submit">{{ __('interface.save') }}</button>
         </form>
     </details>
     @endcan
@@ -87,11 +87,11 @@
     <form method="POST" action="{{ route('avis.destroy',$avis) }}">
         @csrf
         @method('DELETE')
-        <button type="submit">Supprimer</button>
+        <button type="submit">{{ __('interface.delete') }}</button>
     </form>
     @endcan
 </article>
 @empty
-<p>Aucun avis.</p>
+<p>{{ __('interface.no_reviews') }}</p>
 @endforelse
 @endsection
