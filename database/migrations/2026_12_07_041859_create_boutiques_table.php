@@ -16,6 +16,8 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('jeu_id')->constrained('jeux')->cascadeOnDelete();
             $table->timestamps();
+
+            $table->unique(['user_id', 'jeu_id']);
         });
     }
 
@@ -24,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('boutique');
+        Schema::dropIfExists('boutiques');
     }
 };

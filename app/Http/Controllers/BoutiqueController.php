@@ -12,11 +12,16 @@ class BoutiqueController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $paniers = $request->user()->paniers()->get();
+        $paniers = $request->user()->paniers()->with('jeu')->get();
 
         if ($paniers->isEmpty()) {
             return redirect()->route('panier.index')
                 ->with('status', 'Le panier est vide');
+        }
+
+        if ($paniers->contains(fn($panier) => $panier->jeu?->published_at === null)) {
+            return redirect()->route('panier.index')
+                ->with('status', 'Un jeu n est plus dispo');
         }
 
         DB::transaction(function () use ($paniers) {
