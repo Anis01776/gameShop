@@ -24,6 +24,8 @@ return [
     'publish' => 'Publish',
     'save' => 'Save',
     'no_reviews' => 'No reviews.',
+    'original_price' => 'Original price',
+    'discounted_price' => 'Discounted price',
 
     // jeux.edit page
     'edit_game' => 'Edit a game',
@@ -31,7 +33,6 @@ return [
     // jeux._form page
     'image' => 'Image',
     'game_name' => 'Game name',
-    'price' => 'Price',
     'description' => 'Description',
     'category' => 'Category',
     'on_sale' => 'On sale',
@@ -41,6 +42,8 @@ return [
         'Aventure' => 'Adventure',
         'RPG' => 'RPG',
     ],
+    'discount' => 'Discount (%)',
+    'price' => 'Price',
 
     // errors.403 page
     'access_denied' => 'Access denied',
@@ -54,6 +57,7 @@ return [
     'my_games' => 'My games',
     'no_purchased' => 'No purchased games.',
     'my_reviews' => 'My reviews',
+    'view_review' => 'View my review',
 
     // panier.index page 
     'cart' => 'Cart',

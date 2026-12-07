@@ -41,4 +41,11 @@ class AvisController extends Controller
         return redirect()->route('jeux.show', $avis->jeu_id)
             ->with('status', 'Avis supprime');
     }
+
+    public function show(Avis $avis): RedirectResponse
+    {
+        return redirect()->to(
+            route('jeux.show', $avis->jeu_id) . '#avis-' . $avis->id
+        );
+    }
 }

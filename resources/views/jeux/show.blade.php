@@ -40,6 +40,30 @@
     <p>{{ $jeu->description }}</p>
 </article>
 
+<div class="prix">
+    @if ($jeu->reduction > 0)
+    <p>
+        {{ __('interface.original_price') }} :
+        <del>{{ number_format($jeu->prix, 2) }} $</del>
+    </p>
+
+    <p>
+        {{ __('interface.discounted_price') }} :
+        {{ number_format($jeu->prix * (1 - $jeu->reduction / 100), 2) }} $
+    </p>
+
+    <p>
+        {{ __('interface.discount') }} :
+        <span>-{{ $jeu->reduction }} %</span>
+    </p>
+    @else
+    <p>
+        {{ __('interface.price') }} :
+        {{ number_format($jeu->prix, 2) }} $
+    </p>
+    @endif
+</div>
+
 <h2>{{ __('interface.comments') }}</h2>
 @can('create', [App\Models\Avis::class,$jeu])
 <details>
@@ -48,7 +72,7 @@
         @csrf
         <select name="etoiles" aria-label="{{ __('interface.rating') }}" required>
             @for ($i = 5; $i >= 0; $i--)
-            <option value="{{$i}}">{{$i}}</option>
+            <option value="{{$i}}">{{$i}} ★</option>
             @endfor
         </select>
         <textarea name="commentaire" aria-label="{{ __('interface.comment') }}" minlength="2" maxlength="255" required></textarea>
@@ -62,7 +86,7 @@
 @endforeach
 
 @forelse ($jeu->avis as $avis)
-<article>
+<article id="avis-{{ $avis->id }}">
     <h3>{{$avis->user->name}} : {{ $avis->etoiles }} ★</h3>
     <p>{{ $avis->commentaire }}</p>
 

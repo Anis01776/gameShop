@@ -78,6 +78,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::get('/avis/{avis}', [AvisController::class, 'show'])->name('avis.show');
     Route::post('/jeu/{jeu}/avis', [AvisController::class, 'store'])->name('avis.store');
     Route::put('/avis/{avis}', [AvisController::class, 'update'])->name('avis.update');
     Route::delete('/avis/{avis}', [AvisController::class, 'destroy'])->name('avis.destroy');

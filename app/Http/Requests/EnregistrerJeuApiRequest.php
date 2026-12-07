@@ -40,8 +40,7 @@ class EnregistrerJeuApiRequest extends FormRequest
             ],
             'prix' => [$presence, 'numeric', 'min:1'],
             'description' => [$presence, 'string', 'max:150'],
-            'reduction' => [$presence, 'boolean'],
-            'prixRabais' => ['sometimes', 'nullable', 'numeric', 'min:0', 'lte:prix'],
+            'reduction' => [$presence, 'numeric','min:0','max:100'],
             'categorie' => [$presence, 'string', 'max:50'],
             'image' => ['sometimes', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];

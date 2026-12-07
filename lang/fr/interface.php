@@ -24,6 +24,9 @@ return [
     'publish' => 'Publier',
     'save' => 'Enregistrer',
     'no_reviews' => 'Aucun avis.',
+    'original_price' => 'Prix original',
+    'discounted_price' => 'Prix réduit',
+    
 
     // page jeux.edit
     'edit_game' => 'Modifier un jeu',
@@ -31,7 +34,6 @@ return [
     // page jeux._form
     'image' => 'Image',
     'game_name' => 'Nom du jeu',
-    'price' => 'Prix',
     'description' => 'Description',
     'category' => 'Catégorie',
     'on_sale' => 'En réduction',
@@ -41,6 +43,8 @@ return [
         'Aventure' => 'Aventure',
         'RPG' => 'RPG',
     ],
+    'discount' => 'Réduction (%)',
+    'price' => 'Prix',
 
     // page errors.403
     'access_denied' => 'Accès refusé',
@@ -54,6 +58,7 @@ return [
     'my_games' => 'Mes jeux',
     'no_purchased' => 'Aucun jeu acheté.',
     'my_reviews' => 'Mes avis',
+    'view_review' => 'Voir mon commentaire',
 
     // page panier.index
     'cart' => 'Panier',

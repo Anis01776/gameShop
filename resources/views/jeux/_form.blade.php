@@ -26,11 +26,16 @@
 </select>
 @error('categorie') <p>{{ $message }}</p> @enderror
 
-<label for="reduction">
-    <input type="hidden" name="reduction" value="0">
-    <input id="reduction" type="checkbox" name="reduction" value="1" @checked(old('reduction', $jeu?->reduction))>
-    {{ __('interface.on_sale') }}
-</label>
+<label for="reduction">{{ __('interface.discount') }}</label>
+<input
+    id="reduction"
+    name="reduction"
+    type="number"
+    min="0"
+    max="100"
+    step="1"
+    value="{{ old('reduction', $jeu?->reduction ?? 0) }}">
+@error('reduction') <p>{{ $message }}</p> @enderror
 @error('reduction') <p>{{ $message }}</p> @enderror
 
 <button type="submit">{{ __('interface.save') }}</button>
