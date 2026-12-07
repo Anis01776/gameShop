@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class EnregistrerJeuRequest extends FormRequest
 {
@@ -23,7 +24,12 @@ class EnregistrerJeuRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nomJeu' => ['required', 'string', 'max:30'],
+            'nomJeu' => [
+                'required',
+                'string',
+                'max:30',
+                Rule::unique('jeux', 'nomJeu')->ignore($this->route('jeu'))
+            ],
             'prix' => ['required', 'numeric', 'min:0'],
             'description' => ['required', 'string', 'max:200'],
             'reduction' => ['required', 'numeric'],

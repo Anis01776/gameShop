@@ -26,7 +26,7 @@ return [
     'no_reviews' => 'Aucun avis.',
     'original_price' => 'Prix original',
     'discounted_price' => 'Prix réduit',
-    
+
 
     // page jeux.edit
     'edit_game' => 'Modifier un jeu',
@@ -92,4 +92,20 @@ return [
     'name' => 'Nom',
     'confirm_email' => "Confirmer l'adresse courriel",
     'confirm_password' => 'Confirmer le mot de passe',
+
+    // messages
+    'game_created' => 'Jeu créé.',
+    'game_updated' => 'Jeu modifié.',
+    'game_deleted' => 'Jeu supprimé.',
+    'review_created' => 'Avis créé.',
+    'review_updated' => 'Avis modifié.',
+    'review_deleted' => 'Avis supprimé.',
+    'game_unavailable' => "Un jeu n'est plus disponible.",
+    'games_purchased' => 'Jeux achetés.',
+    'already_owned' => 'Vous possédez déjà ce jeu.',
+    'added_to_cart' => 'Jeu ajouté au panier.',
+    'removed_from_cart' => 'Jeu retiré du panier.',
+    'invalid_credentials' => 'Identifiants invalides.',
+    'captcha_unavailable' => 'Vérification indisponible. Réessayez.',
+    'captcha_failed' => 'Veuillez refaire la vérification.',
 ];

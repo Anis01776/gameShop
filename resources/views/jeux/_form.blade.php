@@ -36,6 +36,5 @@
     step="1"
     value="{{ old('reduction', $jeu?->reduction ?? 0) }}">
 @error('reduction') <p>{{ $message }}</p> @enderror
-@error('reduction') <p>{{ $message }}</p> @enderror
 
 <button type="submit">{{ __('interface.save') }}</button>

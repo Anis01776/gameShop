@@ -15,7 +15,7 @@ class User extends Authenticatable implements MustVerifyEmail
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
-    public const ROLE_MEMBER = 'member';
+    public const ROLE_MEMBER = 'user';
     public const ROLE_MANAGER = 'manager';
 
     /**

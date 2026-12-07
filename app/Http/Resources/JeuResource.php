@@ -21,8 +21,8 @@ class JeuResource extends JsonResource
             'description' => $this->description,
             'price' => $this->prix,
             'published_at' => $this->published_at?->toISOString(),
-            'image_rl' => $this->image_path 
-                ? Storage::disk('public')->url($this->image_path) : null
+            'image_url' => $this->image_path
+                ? Storage::disk('public')->url($this->image_path) : null,
         ];
     }
 }

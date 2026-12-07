@@ -26,10 +26,9 @@ class JeuImageTest extends TestCase
             'nomJeu' => 'Jeu teste',
             'prix' => 99,
             'description' => 'description teste',
-            'reduction' => false,
+            'reduction' => 0,
             'categorie' => 'Horreur',
-            'published_at' => now(),
-            'image_path' => UploadedFile::fake()->image('test.png'),
+            'image' => UploadedFile::fake()->image('test.png'),
         ])->assertRedirect();
 
         $jeu = Jeu::firstOrFail();

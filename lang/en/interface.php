@@ -91,4 +91,20 @@ return [
     'name' => 'Name',
     'confirm_email' => 'Confirm email address',
     'confirm_password' => 'Confirm password',
+
+    // messages
+    'game_created' => 'Game created.',
+    'game_updated' => 'Game updated.',
+    'game_deleted' => 'Game deleted.',
+    'review_created' => 'Review created.',
+    'review_updated' => 'Review updated.',
+    'review_deleted' => 'Review deleted.',
+    'game_unavailable' => 'A game is no longer available.',
+    'games_purchased' => 'Games purchased.',
+    'already_owned' => 'You already own this game.',
+    'added_to_cart' => 'Game added to cart.',
+    'removed_from_cart' => 'Game removed from cart.',
+    'invalid_credentials' => 'Invalid credentials.',
+    'captcha_unavailable' => 'Verification unavailable. Please try again.',
+    'captcha_failed' => 'Please redo the verification.',
 ];

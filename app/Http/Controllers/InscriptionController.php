@@ -43,13 +43,13 @@ class InscriptionController extends Controller
             );
         } catch (ConnectionException $e) {
             throw ValidationException::withMessages([
-                'g-recaptcha-response' => 'Vérification indisponible. Réessayez.',
+                'g-recaptcha-response' => __('interface.captcha_unavailable'),
             ]);
         }
 
         if (! $verification->successful() || $verification->json('success') !== true) {
             throw ValidationException::withMessages([
-                'g-recaptcha-response' => 'Veuillez refaire la vérification.',
+                'g-recaptcha-response' => __('interface.captcha_failed'),
             ]);
         }
 
