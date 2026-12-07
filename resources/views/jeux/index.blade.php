@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@section('title','Jeux publiés')
+@section('title', __('interface.published_games'))
 
 @section('content')
-<h1>Jeux publiés</h1>
+<h1>{{ __('interface.published_games') }}</h1>
 
 @can('create',App\Models\Jeu::class)
-<a class="btn" href="{{route('jeux.create')}}">Créer un jeu</a>
+<a class="btn" href="{{route('jeux.create')}}">{{ __('interface.create_game')}}</a>
 @endcan
 
 
@@ -26,7 +26,7 @@
         <h2><a href="{{ route('jeux.show', $jeu) }}">{{ $jeu->nomJeu }}</a></h2>
     </article>
     @empty
-    <p>Aucun jeu publié.</p>
+    <p>{{ __('interface.no_published') }}</p>
     @endforelse
 </div>
 

@@ -1,10 +1,90 @@
 <?php
 // lang/fr/interface.php
 return [
-    'jeux' => 'Jeux publiés',
+    // page jeux.index
+    'published_games' => 'Jeux publiés',
+    'create_game' => 'Créer un jeu',
     'search' => 'Rechercher un jeu',
     'searching' => 'Recherche en cours...',
     'no_results' => 'Aucun résultat.',
     'results' => ':count résultat(s).',
     'search_error' => 'Recherche temporairement indisponible.',
+    'no_published' => 'Aucun jeu publié.',
+
+    // page jeux.show
+    'edit' => 'Modifier',
+    'delete' => 'Supprimer',
+    'game_purchased' => 'Jeu acheté',
+    'game_in_cart' => 'Jeu dans le panier',
+    'add_to_cart' => 'Ajouter au panier',
+    'comments' => 'Commentaires',
+    'add_comment' => 'Ajouter un commentaire',
+    'rating' => 'Note',
+    'comment' => 'Commentaire',
+    'publish' => 'Publier',
+    'save' => 'Enregistrer',
+    'no_reviews' => 'Aucun avis.',
+
+    // page jeux.edit
+    'edit_game' => 'Modifier un jeu',
+
+    // page jeux._form
+    'image' => 'Image',
+    'game_name' => 'Nom du jeu',
+    'price' => 'Prix',
+    'description' => 'Description',
+    'category' => 'Catégorie',
+    'on_sale' => 'En réduction',
+    'categories' => [
+        'Horreur' => 'Horreur',
+        'Action' => 'Action',
+        'Aventure' => 'Aventure',
+        'RPG' => 'RPG',
+    ],
+
+    // page errors.403
+    'access_denied' => 'Accès refusé',
+    'no_permission' => "Vous n'avez pas la permission d'effectuer cette action.",
+    'back_home' => "Retour à l'accueil",
+
+    // page account.show
+    'account' => 'Mon compte',
+    'my_account' => 'Mon compte : :name',
+    'administration' => 'Administration',
+    'my_games' => 'Mes jeux',
+    'no_purchased' => 'Aucun jeu acheté.',
+    'my_reviews' => 'Mes avis',
+
+    // page panier.index
+    'cart' => 'Panier',
+    'my_cart' => 'Mon panier',
+    'remove' => 'Retirer',
+    'empty_cart' => 'Le panier est vide.',
+    'total' => 'Total : :amount',
+    'buy' => 'Acheter',
+
+    // page layout.app
+    'games' => 'Jeux',
+    'language' => 'Langue',
+    'change_language' => 'Changer de langue',
+    'logout' => 'Se déconnecter',
+    'login' => 'Connexion',
+    'register' => 'Inscription',
+
+    // page auth.login
+    'email' => 'Adresse courriel',
+    'password' => 'Mot de passe',
+    'sign_in' => 'Se connecter',
+
+    // page auth.verify-email
+    'verify_email' => 'Vérifiez votre adresse courriel',
+    'verification_sent' => 'Un lien de vérification vous a été envoyé par courriel.',
+    'resend_link' => 'Renvoyer le lien',
+    'link_resent' => 'Un nouveau lien de vérification a été envoyé.',
+
+    // page auth.register
+    'create_account' => 'Créer un compte',
+    'name' => 'Nom',
+    'confirm_email' => "Confirmer l'adresse courriel",
+    'confirm_password' => 'Confirmer le mot de passe',
 ];
