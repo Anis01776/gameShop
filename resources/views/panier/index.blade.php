@@ -22,4 +22,12 @@
 @if ($items->isNotEmpty())
 <p class="panier-total"><strong>Total : {{ number_format($items->sum(fn ($i) => $i->jeu->prix), 2) }} $</strong></p>
 @endif
+
+
+@if ($items->isNotEmpty())
+<form method="POST" action="{{ route('boutique.store')}}">
+    @csrf
+    <button type="submit">Acheter</button>
+</form>
+@endif
 @endsection

@@ -27,4 +27,9 @@ class Jeu extends Model
     {
         return $this->hasMany(Panier::class, 'jeu_id');
     }
+
+    public function boutiques(): HasMany
+    {
+        return $this->hasMany(Boutique::class, 'jeu_id');
+    }
 }

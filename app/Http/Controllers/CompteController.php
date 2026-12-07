@@ -12,6 +12,7 @@ class CompteController extends Controller
         return view('account.show', [
             'user' => $request->user(),
             'avis' => $request->user()->avis()->latest()->get(),
+            'items' => $request->user()->boutiques()->with('jeu')->get(),
         ]);
     }
 }

@@ -59,12 +59,15 @@ class JeuController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Jeu $jeu): View
+    public function show(Request $request, Jeu $jeu): View
     {
         abort_if($jeu->published_at === null, 404);
+        $user = $request->user();
 
         return view('jeux.show', [
             'jeu' => $jeu->load('avis.user'),
+            'panier' => $user?->paniers()->where('jeu_id', $jeu->id)->exists() ?? false,
+            'boutique' => $user?->boutiques()->where('jeu_id', $jeu->id)->exists() ?? false,
         ]);
     }
 
