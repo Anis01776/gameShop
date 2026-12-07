@@ -61,4 +61,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Panier::class, 'user_id');
     }
+
+    public function boutiques(): HasMany
+    {
+        return $this->hasMany(Boutique::class, 'user_id');
+    }
 }

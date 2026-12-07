@@ -21,7 +21,16 @@ class PanierController extends Controller
 
     public function store(Request $request, Jeu $jeu): RedirectResponse
     {
-        Panier::firstOrCreate(['user_id' => $request->user()->id, 'jeu_id' => $jeu->id]);
+
+        abort_if($jeu->published_at === null, 404);
+        $user = $request->user();
+
+        if ($user->boutiques()->where('jeu_id', $jeu->id)->exists()) {
+            return redirect()->route('account.show')
+                ->with('status', 'Le jeu est deja posseder');
+        }
+
+        Panier::firstOrCreate(['user_id' => $user->id, 'jeu_id' => $jeu->id]);
 
         return redirect()->route('panier.index')
             ->with('status', 'Jeu ajoute au panier');

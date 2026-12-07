@@ -7,6 +7,7 @@ use App\Http\Controllers\InscriptionController;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BoutiqueController;
 use App\Http\Controllers\CompteController;
 use App\Http\Controllers\PanierController;
 use App\Http\Middleware\EnsureManager;
@@ -68,4 +69,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/panier', [PanierController::class, 'index'])->name('panier.index');
     Route::post('/panier/{jeu}', [PanierController::class, 'store'])->name('panier.store');
     Route::delete('/panier/{panier}', [PanierController::class, 'destroy'])->name('panier.destroy');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/boutique', [BoutiqueController::class, 'store'])->name('boutique.store');
 });

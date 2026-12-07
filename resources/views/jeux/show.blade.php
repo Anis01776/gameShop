@@ -17,10 +17,16 @@
     @endcan
 
     @auth
+    @if ($boutique)
+    <a href="{{ route('account.show') }}">Jeu achete</a>
+    @elseif ($panier)
+    <a href="{{ route('panier.index') }}">Jeu dans le panier</a>
+    @else
     <form method="POST" action="{{ route('panier.store',$jeu) }}">
         @csrf
         <button type="submit">Ajouter au panier</button>
     </form>
+    @endif
     @endauth
 </div>
 
