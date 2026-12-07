@@ -16,12 +16,12 @@ class BoutiqueController extends Controller
 
         if ($paniers->isEmpty()) {
             return redirect()->route('panier.index')
-                ->with('status', 'Le panier est vide');
+                ->with('status', __('interface.empty_cart'));
         }
 
         if ($paniers->contains(fn($panier) => $panier->jeu?->published_at === null)) {
             return redirect()->route('panier.index')
-                ->with('status', 'Un jeu n est plus dispo');
+                ->with('status', __('interface.game_unavailable'));
         }
 
         DB::transaction(function () use ($paniers) {
@@ -36,6 +36,6 @@ class BoutiqueController extends Controller
         });
 
         return redirect()->route('account.show')
-            ->with('status', 'Jeux achetes');
+            ->with('status', __('interface.games_purchased'));
     }
 }

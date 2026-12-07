@@ -20,7 +20,7 @@ class AvisController extends Controller
         ]);
 
         return redirect()->route('jeux.show', $jeu)
-            ->with('status', 'Avis cree');
+            ->with('status', __('interface.review_created'));
     }
 
     public function update(EnregistrerAvisRequest $request, Avis $avis): RedirectResponse
@@ -30,7 +30,7 @@ class AvisController extends Controller
         $avis->update($request->validated());
 
         return redirect()->route('jeux.show', $avis->jeu_id)
-            ->with('status', 'Avis modifee');
+            ->with('status', __('interface.review_updated'));
     }
 
     public function destroy(Avis $avis): RedirectResponse
@@ -39,7 +39,7 @@ class AvisController extends Controller
         $avis->delete();
 
         return redirect()->route('jeux.show', $avis->jeu_id)
-            ->with('status', 'Avis supprime');
+            ->with('status', __('interface.review_deleted'));
     }
 
     public function show(Avis $avis): RedirectResponse

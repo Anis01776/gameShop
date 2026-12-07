@@ -22,7 +22,6 @@ Route::post('/lang', function (Request $request) {
     $request->session()->put('locale', $data['locale']);
     return back();
 })->name('locale.update');
-Route::resource('jeux', JeuController::class)->parameters(['jeux' => 'jeu']);
 Route::get('/recherche/jeux', RechercheJeuxController::class)->name('recherche.jeux');
 
 Route::get('/inscription', [InscriptionController::class, 'create'])
@@ -42,12 +41,13 @@ Route::get('/compte', [CompteController::class, 'show'])
     ->middleware('auth')->name('account.show');
 
 Route::middleware(['auth', EnsureManager::class])->group(function () {
-    Route::get('/administration', fn() => 'Administration')
+    Route::get('/administration', fn() => __('interface.administration'))
         ->name('admin.index');
 });
 
 Route::resource('jeux', JeuController::class)
-    ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth')
+    ->parameters(['jeux' => 'jeu'])
+    ->middlewareFor(['create', 'edit', 'update', 'destroy'], ['auth', 'verified'])
     ->middlewareFor('store', ['auth', 'verified']);
 
 Route::get('/email/verify', fn() => view('auth.verify-email'))
@@ -60,24 +60,24 @@ Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $requ
 
 Route::post('/email/verification-notification', function (Request $request) {
     $request->user()->sendEmailVerificationNotification();
-    return back()->with('status', 'Lien de vérification envoyé.');
+    return back()->with('status', __('interface.link_resent'));
 })->middleware(['auth', 'throttle:6,1'])->name('verification.send');
 
 Route::view('/app/{path?}', 'spa')
     ->where('path', ".*")
     ->name('spa');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/panier', [PanierController::class, 'index'])->name('panier.index');
     Route::post('/panier/{jeu}', [PanierController::class, 'store'])->name('panier.store');
     Route::delete('/panier/{panier}', [PanierController::class, 'destroy'])->name('panier.destroy');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/boutique', [BoutiqueController::class, 'store'])->name('boutique.store');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/avis/{avis}', [AvisController::class, 'show'])->name('avis.show');
     Route::post('/jeu/{jeu}/avis', [AvisController::class, 'store'])->name('avis.store');
     Route::put('/avis/{avis}', [AvisController::class, 'update'])->name('avis.update');

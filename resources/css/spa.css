@@ -1,0 +1,329 @@
+/* ==========================================================
+   GameShop — spa.css  (à placer dans resources/css/spa.css)
+   Style de l'application Vue (/app) : même direction visuelle
+   que public/css/app.css (« arcade de nuit »).
+   Tout est limité à #app pour ne pas entrer en conflit avec
+   d'autres feuilles de style.
+========================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+    --bg-primary:   #0b0d14;
+    --bg-secondary: #12151f;
+    --bg-card:      #171b28;
+    --bg-hover:     #1f2434;
+
+    --text-primary:   #eef1f8;
+    --text-secondary: #98a1b8;
+    --text-on-accent: #10130a;
+
+    --accent:       #c6f432;
+    --accent-hover: #d8ff55;
+    --accent-soft:  rgba(198, 244, 50, .12);
+    --violet:       #8b5cf6;
+    --cyan:         #22d3ee;
+
+    --danger:  #ef4444;
+    --success: #22c55e;
+
+    --border:        #262b3d;
+    --border-strong: #353b52;
+
+    --radius:    14px;
+    --radius-sm: 9px;
+    --shadow:    0 10px 30px rgba(0, 0, 0, .35);
+    --transition: .2s ease;
+
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    background:
+        radial-gradient(900px 500px at 85% -10%, rgba(139, 92, 246, .16), transparent 60%),
+        radial-gradient(700px 400px at -10% 0%, rgba(34, 211, 238, .08), transparent 60%),
+        var(--bg-primary);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+#app {
+    min-height: 100vh;
+}
+
+#app a {
+    color: inherit;
+    text-decoration: none;
+}
+
+#app :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+#app ::selection {
+    background: var(--accent);
+    color: var(--text-on-accent);
+}
+
+#app h1 {
+    margin: 0 0 22px;
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+}
+
+#app p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+/* ---------- 3. Barre de navigation (App.vue) ---------- */
+#app > nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 28px;
+    background: rgba(11, 13, 20, .85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+#app > nav > a,
+#app > nav .router-link-active {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -.01em;
+    transition: color var(--transition);
+}
+
+#app > nav > a:hover {
+    color: var(--accent);
+}
+
+/* ---------- 4. État de session (SessionStatus.vue) ---------- */
+#app > nav > div > span {
+    display: inline-block;
+    padding: 7px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--success);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+#app > nav > a[href="/connexion"] {
+    padding: 9px 20px;
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border-radius: 999px;
+    font-size: .92rem;
+    font-weight: 700;
+    transition: background var(--transition), transform var(--transition),
+                box-shadow var(--transition);
+}
+
+#app > nav > a[href="/connexion"]:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 6px 20px rgba(198, 244, 50, .22);
+    transform: translateY(-1px);
+}
+
+/* ---------- 5. Contenu principal ---------- */
+#app > main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+}
+
+/* ---------- 6. Messages (chargement, vide, erreur) ---------- */
+#app > main > p {
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+#app > main > p[role="alert"] {
+    max-width: 600px;
+    margin: 20px auto;
+    color: var(--danger);
+    background: rgba(239, 68, 68, .1);
+    border: 1px solid rgba(239, 68, 68, .35);
+}
+
+/* ---------- 7. Liste des jeux (JeuList.vue) ---------- */
+#app > main > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#app > main > ul > li {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: transform var(--transition), border-color var(--transition),
+                background var(--transition), box-shadow var(--transition);
+}
+
+/* liseré de couleur en haut de chaque carte */
+#app > main > ul > li::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--accent);
+    opacity: .85;
+}
+#app > main > ul > li:nth-child(4n+2)::before { background: var(--violet); }
+#app > main > ul > li:nth-child(4n+3)::before { background: var(--cyan); }
+#app > main > ul > li:nth-child(4n+4)::before { background: var(--danger); }
+
+#app > main > ul > li:hover {
+    transform: translateY(-5px);
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+}
+
+#app > main > ul > li > a {
+    display: block;
+    padding: 28px 22px 24px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    transition: color var(--transition);
+}
+
+#app > main > ul > li > a:hover {
+    color: var(--accent);
+}
+
+/* ---------- 8. Fiche d'un jeu (JeuDetail.vue) ---------- */
+#app > main > article {
+    max-width: 860px;
+    margin: 20px auto;
+    padding: 36px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+#app > main > article h1 {
+    margin-bottom: 18px;
+    font-size: 2.3rem;
+}
+
+#app > main > article p {
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+}
+
+/* le premier paragraphe est le prix : on l'affiche en pastille */
+#app > main > article p:first-of-type {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    font-weight: 800;
+}
+
+/* ---------- 9. Page introuvable (NotFound.vue) ---------- */
+/* NotFound.vue contient son propre <main> : on neutralise le
+   <main> imbriqué pour ne pas doubler les marges. */
+#app > main main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 55vh;
+    padding: 0;
+    text-align: center;
+}
+
+#app > main main h1 {
+    font-size: 3rem;
+    color: var(--danger);
+}
+
+#app > main main a {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 11px 24px;
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border-radius: 999px;
+    font-weight: 700;
+    transition: background var(--transition), transform var(--transition);
+}
+
+#app > main main a:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+/* ---------- 10. Responsive ---------- */
+@media (max-width: 768px) {
+    #app > nav {
+        padding: 12px 16px;
+    }
+
+    #app > main {
+        padding: 24px 16px 60px;
+    }
+
+    #app h1 {
+        font-size: 1.7rem;
+    }
+
+    #app > main > ul {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+    }
+
+    #app > main > article {
+        padding: 22px;
+    }
+
+    #app > main > article h1 {
+        font-size: 1.8rem;
+    }
+
+    #app > main main h1 {
+        font-size: 2.1rem;
+    }
+}
+
+/* ---------- 11. Accessibilité : mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+    #app *,
+    #app *::before {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    #app > main > ul > li:hover {
+        transform: none;
+    }
+}

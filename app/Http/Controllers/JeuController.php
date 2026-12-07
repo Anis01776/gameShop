@@ -53,7 +53,7 @@ class JeuController extends Controller
         }
 
         return redirect()->route('jeux.show', $jeu)
-            ->with('status', 'Jeu créé.');
+            ->with('status', __('interface.game_created'));
     }
 
     /**
@@ -96,6 +96,7 @@ class JeuController extends Controller
             if ($newPath) {
                 Storage::disk('public')->delete($newPath);
             }
+            throw $exception;
         }
 
         if ($newPath && $oldPath) {
@@ -103,7 +104,7 @@ class JeuController extends Controller
         }
 
         return redirect()->route('jeux.show', $jeu)
-            ->with('status', 'Jeu modifié.');
+            ->with('status', __('interface.game_updated'));
     }
 
     /**
@@ -113,9 +114,15 @@ class JeuController extends Controller
     public function destroy(Jeu $jeu): RedirectResponse
     {
         Gate::authorize('delete', $jeu);
+
+        $imagePath = $jeu->image_path;
         $jeu->delete();
 
+        if ($imagePath) {
+            Storage::disk('public')->delete($imagePath);
+        }
+
         return redirect()->route('jeux.index')
-            ->with('status', 'Jeu supprimé.');
+            ->with('status', __('interface.game_deleted'));
     }
 }

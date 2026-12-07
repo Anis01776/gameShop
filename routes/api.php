@@ -9,7 +9,7 @@ Route::apiResource('jeux', JeuController::class)
     ->parameters(['jeux' => 'jeu'])
     ->names('api.jeux')->only(['index', 'show']);
 
-Route::middleware(['auth:sanctum', 'throttle:60.1'])->group(function () {
+Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
     Route::apiResource('jeux', JeuController::class)
         ->parameters(['jeux' => 'jeu'])
         ->names('api.jeux')->only(['store', 'update', 'destroy']);

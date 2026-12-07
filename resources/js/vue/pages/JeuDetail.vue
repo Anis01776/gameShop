@@ -19,7 +19,7 @@ watch(() => route.params.id, async (id) => {
         const reponse = await api.get(`/jeux/${id}`);
         if (id !== route.params.id) return;
         jeu.value = reponse.data.data;
-    } catch {
+    } catch (error) {
         if (id !== route.params.id) return;
         notFound.value = error.response?.status === 404;
         if (!notFound.value) {
@@ -37,7 +37,7 @@ watch(() => route.params.id, async (id) => {
     <p v-else-if="errorMessage" role="alert">{{ errorMessage }}</p>
     <article v-else-if="jeu">
         <h1>{{ jeu.game_name }}</h1>
-        <p>{{jeu.price }}</p>
+        <p>{{ jeu.price }}</p>
         <p>{{ jeu.description }}</p>
     </article>
 </template>

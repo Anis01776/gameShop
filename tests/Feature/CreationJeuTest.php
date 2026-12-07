@@ -22,7 +22,7 @@ class CreationJeuTest extends TestCase
             'nomJeu' => 'Jeu teste',
             'prix' => 99,
             'description' => 'description teste',
-            'reduction' => false,
+            'reduction' => 0,
             'categorie' => 'Horreur',
             'published_at' => now(),
         ]);
@@ -32,7 +32,7 @@ class CreationJeuTest extends TestCase
             'nomJeu' => 'Jeu teste',
             'prix' => 99,
             'description' => 'description teste',
-            'reduction' => false,
+            'reduction' => 0,
             'categorie' => 'Horreur',
         ]);
     }
@@ -44,7 +44,7 @@ class CreationJeuTest extends TestCase
         $this->actingAs($user)->post(route('jeux.store'), [
             'prix' => 99,
             'description' => 'test fail',
-            'reduction' => true,
+            'reduction' => 10,
             'categorie' => 'Horreur',
         ])->assertSessionHasErrors('nomJeu');
 
@@ -59,7 +59,7 @@ class CreationJeuTest extends TestCase
             'nomJeu' => 'Jeu teste',
             'prix' => 99,
             'description' => 'description teste',
-            'reduction' => false,
+            'reduction' => 10,
             'categorie' => 'Horreur',
             'published_at' => now(),
         ])->assertForbidden();
@@ -73,7 +73,7 @@ class CreationJeuTest extends TestCase
             'nomJeu' => 'Jeu teste',
             'prix' => 99,
             'description' => 'description teste',
-            'reduction' => false,
+            'reduction' => 10,
             'categorie' => 'Horreur',
             'published_at' => now(),
         ])->assertRedirect(route('login'));

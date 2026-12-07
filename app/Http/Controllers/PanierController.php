@@ -27,13 +27,13 @@ class PanierController extends Controller
 
         if ($user->boutiques()->where('jeu_id', $jeu->id)->exists()) {
             return redirect()->route('account.show')
-                ->with('status', 'Le jeu est deja posseder');
+                ->with('status', __('interface.already_owned'));
         }
 
         Panier::firstOrCreate(['user_id' => $user->id, 'jeu_id' => $jeu->id]);
 
         return redirect()->route('panier.index')
-            ->with('status', 'Jeu ajoute au panier');
+            ->with('status', __('interface.added_to_cart'));
     }
 
     public function destroy(Panier $panier): RedirectResponse
@@ -42,6 +42,6 @@ class PanierController extends Controller
         $panier->delete();
 
         return redirect()->route('panier.index')
-            ->with('status', 'Jeu retire du panier');
+            ->with('status', __('interface.removed_from_cart'));
     }
 }

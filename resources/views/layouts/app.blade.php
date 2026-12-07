@@ -44,6 +44,9 @@
     </header>
 
     <main>
+        @if (session('status'))
+        <p class="flash" role="status">{{ session('status') }}</p>
+        @endif
         @yield('content')
     </main>
 </body>

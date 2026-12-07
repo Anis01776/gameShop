@@ -35,14 +35,13 @@ class EnregistrerJeuApiRequest extends FormRequest
             'nomJeu' => [
                 $presence,
                 'string',
-                'max:50',
+                'max:30',
                 Rule::unique('jeux', 'nomJeu')->ignore($this->route('jeu'))
             ],
-            'prix' => [$presence, 'numeric', 'min:1'],
-            'description' => [$presence, 'string', 'max:150'],
-            'reduction' => [$presence, 'numeric','min:0','max:100'],
-            'categorie' => [$presence, 'string', 'max:50'],
-            'image' => ['sometimes', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'prix' => [$presence, 'numeric', 'min:0'],
+            'description' => [$presence, 'string', 'max:200'],
+            'reduction' => [$presence, 'integer', 'min:0', 'max:100'],
+            'categorie' => [$presence, 'string', 'in:Horreur,Action,Aventure,RPG'],
         ];
     }
 }
