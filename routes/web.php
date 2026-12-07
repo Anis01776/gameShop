@@ -7,10 +7,12 @@ use App\Http\Controllers\InscriptionController;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AvisController;
 use App\Http\Controllers\BoutiqueController;
 use App\Http\Controllers\CompteController;
 use App\Http\Controllers\PanierController;
 use App\Http\Middleware\EnsureManager;
+use App\Models\Avis;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 
@@ -73,4 +75,10 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/boutique', [BoutiqueController::class, 'store'])->name('boutique.store');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/jeu/{jeu}/avis', [AvisController::class, 'store'])->name('avis.store');
+    Route::put('/avis/{avis}', [AvisController::class, 'update'])->name('avis.update');
+    Route::delete('/avis/{avis}', [AvisController::class, 'destroy'])->name('avis.destroy');
 });
