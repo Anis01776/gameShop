@@ -26,7 +26,7 @@ class EnregistrerJeuRequest extends FormRequest
             'nomJeu' => ['required', 'string', 'max:30'],
             'prix' => ['required', 'numeric', 'min:0'],
             'description' => ['required', 'string', 'max:200'],
-            'reduction' => ['required', 'boolean'],
+            'reduction' => ['required', 'numeric'],
             'categorie' => ['required', 'string', 'in:Horreur,Action,Aventure,RPG'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];

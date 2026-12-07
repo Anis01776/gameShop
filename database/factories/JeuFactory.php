@@ -20,9 +20,8 @@ class JeuFactory extends Factory
         return [
             'nomJeu' => fake()->sentence(6),
             'prix' => fake()->numberBetween(0, 100),
-            'description' => fake()->text(200), 
-            'reduction' => fake()->boolean(),
-            'prixRabais' => fake()->numberBetween(0, 100),
+            'description' => fake()->text(200),
+            'reduction' => fake()->numberBetween(0, 100),
             'categorie' => fake()->randomElement(['Horreur', 'Action', 'Aventure', 'RPG']),
             'published_at' => now(),
         ];

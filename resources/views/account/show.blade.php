@@ -9,14 +9,25 @@
 
 <h2>{{ __('interface.my_games') }}</h2>
 @forelse ($items as $item)
-<p>{{ $item->jeu->nomJeu }}</p>
+<a class="panier-nom" href="{{ route('jeux.show', $item->jeu) }}">
+    {{ $item->jeu->nomJeu }}
+</a>
 @empty
 <p>{{ __('interface.no_purchased') }}</p>
 @endforelse
 
 <h2>{{ __('interface.my_reviews') }}</h2>
+
 @forelse ($avis as $avi)
-<p>{{ $avi->commentaire }}</p>
+<div class="avis-compte">
+    <h3>{{ $avi->jeu->nomJeu }}</h3>
+
+    <p>{{ $avi->commentaire }}</p>
+
+    <a href="{{ route('avis.show', $avi) }}">
+        {{ __('interface.view_review') }}
+    </a>
+</div>
 @empty
 <p>{{ __('interface.no_reviews') }}</p>
 @endforelse
