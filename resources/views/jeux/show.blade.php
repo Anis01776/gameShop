@@ -9,7 +9,8 @@
     @endcan
 
     @can('delete',$jeu)
-    <form method="post" action="{{ route('jeux.destroy', $jeu) }}">
+    <form method="post" action="{{ route('jeux.destroy', $jeu) }}"
+        data-confirm="{{ __('interface.confirm_delete_game') }}">
         @csrf
         @method('DELETE')
         <button type="submit" class="btn-danger">{{ __('interface.delete') }}</button>

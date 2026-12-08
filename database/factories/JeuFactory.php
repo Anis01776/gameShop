@@ -18,10 +18,10 @@ class JeuFactory extends Factory
     public function definition(): array
     {
         return [
-            'nomJeu' => fake()->sentence(6),
+            'nomJeu' => fake()->text(30),
             'prix' => fake()->numberBetween(0, 100),
             'description' => fake()->text(200),
-            'reduction' => fake()->numberBetween(0, 100),
+            'reduction' => fake()->numberBetween(0, 75),
             'categorie' => fake()->randomElement(['Horreur', 'Action', 'Aventure', 'RPG']),
             'published_at' => now(),
         ];

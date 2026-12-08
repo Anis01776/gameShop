@@ -25,7 +25,7 @@ class JeuImageTest extends TestCase
         $this->actingAs($user)->post(route('jeux.store'), [
             'nomJeu' => 'Jeu teste',
             'prix' => 99,
-            'description' => 'description teste',
+            'description' => 'description teste de 30 mot ou plus car doit passer',
             'reduction' => 0,
             'categorie' => 'Horreur',
             'image' => UploadedFile::fake()->image('test.png'),

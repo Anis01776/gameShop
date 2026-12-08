@@ -49,6 +49,27 @@
         @endif
         @yield('content')
     </main>
+    <dialog id="modal-confirm">
+        <p id="modal-message"></p>
+        <form method="dialog">
+            <button value="non" autofocus>{{ __('interface.cancel') }}</button>
+            <button value="oui" class="btn-danger">{{ __('interface.delete') }}</button>
+        </form>
+    </dialog>
+
+    <script>
+        const modal = document.getElementById('modal-confirm');
+
+        document.querySelectorAll('form[data-confirm]').forEach(form => {
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+                document.getElementById('modal-message').textContent = form.dataset.confirm;
+                modal.returnValue = '';
+                modal.onclose = () => modal.returnValue === 'oui' && form.submit();
+                modal.showModal();
+            });
+        });
+    </script>
 </body>
 
 </html>

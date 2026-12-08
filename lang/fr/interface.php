@@ -26,6 +26,8 @@ return [
     'no_reviews' => 'Aucun avis.',
     'original_price' => 'Prix original',
     'discounted_price' => 'Prix réduit',
+    'cancel' => 'Annuler',
+    'confirm_remove' => 'Retirer ce jeu du panier ?',
 
 
     // page jeux.edit
@@ -67,6 +69,7 @@ return [
     'empty_cart' => 'Le panier est vide.',
     'total' => 'Total : :amount',
     'buy' => 'Acheter',
+    'confirm_delete_game' => 'Supprimer définitivement ce jeu ?',
 
     // page layout.app
     'games' => 'Jeux',

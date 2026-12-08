@@ -21,7 +21,7 @@ class CreationJeuTest extends TestCase
         $response = $this->actingAs($user)->post(route('jeux.store'), [
             'nomJeu' => 'Jeu teste',
             'prix' => 99,
-            'description' => 'description teste',
+            'description' => 'description teste de 30 mot ou plus car doit passer',
             'reduction' => 0,
             'categorie' => 'Horreur',
             'published_at' => now(),
@@ -31,7 +31,7 @@ class CreationJeuTest extends TestCase
         $this->assertDatabaseHas('jeux', [
             'nomJeu' => 'Jeu teste',
             'prix' => 99,
-            'description' => 'description teste',
+            'description' => 'description teste de 30 mot ou plus car doit passer',
             'reduction' => 0,
             'categorie' => 'Horreur',
         ]);
@@ -58,7 +58,7 @@ class CreationJeuTest extends TestCase
         $this->actingAs($user)->post(route('jeux.store'), [
             'nomJeu' => 'Jeu teste',
             'prix' => 99,
-            'description' => 'description teste',
+            'description' => 'description teste de 30 mot ou plus car doit passer',
             'reduction' => 10,
             'categorie' => 'Horreur',
             'published_at' => now(),
@@ -72,7 +72,7 @@ class CreationJeuTest extends TestCase
         $this->post(route('jeux.store'), [
             'nomJeu' => 'Jeu teste',
             'prix' => 99,
-            'description' => 'description teste',
+            'description' => 'description teste de 30 mot ou plus car doit passer',
             'reduction' => 10,
             'categorie' => 'Horreur',
             'published_at' => now(),

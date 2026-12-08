@@ -26,6 +26,8 @@ return [
     'no_reviews' => 'No reviews.',
     'original_price' => 'Original price',
     'discounted_price' => 'Discounted price',
+    'cancel' => 'Cancel',
+    'confirm_delete_game' => 'Permanently delete this game?',
 
     // jeux.edit page
     'edit_game' => 'Edit a game',
@@ -66,6 +68,7 @@ return [
     'empty_cart' => 'Your cart is empty.',
     'total' => 'Total: :amount',
     'buy' => 'Buy',
+    'confirm_remove' => 'Remove this game from your cart?',
 
     // layout.app page
     'games' => 'Games',
