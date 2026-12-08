@@ -74,6 +74,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/boutique/success', [BoutiqueController::class, 'success'])->name('boutique.success');
     Route::post('/boutique', [BoutiqueController::class, 'store'])->name('boutique.store');
 });
 
@@ -83,3 +84,5 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('/avis/{avis}', [AvisController::class, 'update'])->name('avis.update');
     Route::delete('/avis/{avis}', [AvisController::class, 'destroy'])->name('avis.destroy');
 });
+
+Route::post('/stripe/webhook', [BoutiqueController::class, 'webhook'])->name('stripe.webhook');
