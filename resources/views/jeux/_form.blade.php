@@ -32,7 +32,7 @@
     name="reduction"
     type="number"
     min="0"
-    max="100"
+    max="75"
     step="1"
     value="{{ old('reduction', $jeu?->reduction ?? 0) }}">
 @error('reduction') <p>{{ $message }}</p> @enderror

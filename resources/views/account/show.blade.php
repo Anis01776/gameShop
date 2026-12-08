@@ -9,9 +9,11 @@
 
 <h2>{{ __('interface.my_games') }}</h2>
 @forelse ($items as $item)
-<a class="panier-nom" href="{{ route('jeux.show', $item->jeu) }}">
-    {{ $item->jeu->nomJeu }}
-</a>
+<div>
+    <a class="panier-nom" href="{{ route('jeux.show', $item->jeu) }}">
+        {{ $item->jeu->nomJeu }}
+    </a>
+</div>
 @empty
 <p>{{ __('interface.no_purchased') }}</p>
 @endforelse

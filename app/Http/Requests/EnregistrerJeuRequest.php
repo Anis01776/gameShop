@@ -30,9 +30,9 @@ class EnregistrerJeuRequest extends FormRequest
                 'max:30',
                 Rule::unique('jeux', 'nomJeu')->ignore($this->route('jeu'))
             ],
-            'prix' => ['required', 'numeric', 'min:0'],
-            'description' => ['required', 'string', 'max:200'],
-            'reduction' => ['required', 'numeric'],
+            'prix' => ['required', 'numeric', 'min:0', 'decimal:0,2'],
+            'description' => ['required', 'string', 'min:30', 'max:200'],
+            'reduction' => ['required', 'numeric', 'min:0', 'max:75'],
             'categorie' => ['required', 'string', 'in:Horreur,Action,Aventure,RPG'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
