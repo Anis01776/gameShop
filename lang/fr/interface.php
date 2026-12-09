@@ -61,6 +61,8 @@ return [
     'no_purchased' => 'Aucun jeu acheté.',
     'my_reviews' => 'Mes avis',
     'view_review' => 'Voir mon commentaire',
+    'name_updated' => 'Nom mis à jour.',
+    'update_name' => 'Modifier le nom',
 
     // page panier.index
     'cart' => 'Panier',

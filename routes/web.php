@@ -86,3 +86,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 Route::post('/stripe/webhook', [BoutiqueController::class, 'webhook'])->name('stripe.webhook');
+
+Route::patch('/compte', [CompteController::class, 'update'])
+    ->middleware(['auth', 'verified', 'throttle:6,1'])
+    ->name('account.update');

@@ -60,6 +60,8 @@ return [
     'no_purchased' => 'No purchased games.',
     'my_reviews' => 'My reviews',
     'view_review' => 'View my review',
+    'name_updated' => 'Name updated.',
+    'update_name' => 'Update name',
 
     // panier.index page 
     'cart' => 'Cart',
