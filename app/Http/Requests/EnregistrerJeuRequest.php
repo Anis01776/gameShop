@@ -40,7 +40,13 @@ class EnregistrerJeuRequest extends FormRequest
                 'after_or_equal:today',
             ],
             'categorie' => ['required', 'string', 'in:Horreur,Action,Aventure,RPG'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => [
+                'nullable',
+                Rule::requiredIf(fn() => !$this->route('jeu')?->image_path),
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048'
+            ],
         ];
     }
 
@@ -50,5 +56,26 @@ class EnregistrerJeuRequest extends FormRequest
         if ((float) $this->input('reduction') <= 0) {
             $this->merge(['date_limite_reduction' => null]);
         }
+    }
+
+    public function after(): array
+    {
+        return [
+            function ($validator) {
+                $jeu = $this->route('jeu');
+
+                if (! $jeu?->reductionActive()) {
+                    return;
+                }
+
+                if ($this->has('reduction') && (float) $this->input('reduction') !== (float) $jeu->reduction) {
+                    $validator->errors()->add('reduction', 'Une réduction est déjà en cours.');
+                }
+
+                if ($this->has('date_limite_reduction') && $this->input('date_limite_reduction') !== $jeu->date_limite_reduction->format('Y-m-d')) {
+                    $validator->errors()->add('date_limite_reduction', 'La date ne peut pas être modifiée pendant une réduction.');
+                }
+            },
+        ];
     }
 }

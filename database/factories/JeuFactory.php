@@ -6,7 +6,7 @@ use App\Models\Jeu;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Jeux>
+ * @extends Factory<Jeu>
  */
 class JeuFactory extends Factory
 {
@@ -17,15 +17,21 @@ class JeuFactory extends Factory
      */
     public function definition(): array
     {
+        $reduction = fake()->randomElement([0, 0, 10, 25, 50, 75]);
+
         return [
-            'nomJeu' => fake()->text(30),
+            'nomJeu' => fake()->unique()->text(30),
             'prix' => fake()->numberBetween(0, 100),
             'description' => fake()->text(200),
-            'reduction' => fake()->numberBetween(0, 75),
+            'reduction' => $reduction,
+            'date_limite_reduction' => $reduction > 0
+                ? today()->addDays(fake()->numberBetween(1, 30))
+                : null,
             'categorie' => fake()->randomElement(['Horreur', 'Action', 'Aventure', 'RPG']),
             'published_at' => now(),
         ];
     }
+
     public function nonPublie(): static
     {
         return $this->state(fn() => ['published_at' => null]);

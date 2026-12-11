@@ -27,7 +27,7 @@
             {{ number_format($item->jeu->prix, 2, ',', ' ') }} $
         </del>
         <strong>
-            {{ number_format($item->jeu->prix * (1 - $item->jeu->reduction / 100), 2, ',', ' ') }} $
+            {{ number_format($item->jeu->prixFinal(), 2, ',', ' ') }} $
         </strong>
         @else
         <strong>
@@ -54,7 +54,7 @@
     <strong>
         {{ __('interface.total', [
                 'amount' => number_format(
-                    $items->sum(fn ($i) => $i->jeu->prix * (1 - $i->jeu->reduction / 100)),
+                    $items->sum(fn ($i) => $i->jeu->prixFinal()),
                     2,
                     app()->getLocale() === 'fr' ? ',' : '.',
                     app()->getLocale() === 'fr' ? ' ' : ','

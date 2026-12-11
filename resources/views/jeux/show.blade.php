@@ -50,12 +50,17 @@
 
     <p>
         {{ __('interface.discounted_price') }} :
-        {{ number_format($jeu->prix * (1 - $jeu->reduction / 100), 2) }} $
+        {{ number_format($jeu->prixFinal(), 2) }} $
     </p>
 
     <p>
         {{ __('interface.discount') }} :
         <span>-{{ $jeu->reduction }} %</span>
+    </p>
+
+    <p>
+        {{ __('interface.discount_end_date') }} :
+        {{ $jeu->date_limite_reduction->format('Y-m-d') }}
     </p>
     @else
     <p>
