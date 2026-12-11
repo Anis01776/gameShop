@@ -37,4 +37,14 @@
     value="{{ old('reduction', $jeu?->reduction ?? 0) }}">
 @error('reduction') <p>{{ $message }}</p> @enderror
 
+<label for="date_limite_reduction">{{ __('interface.discount_end_date') }}</label>
+<input
+    id="date_limite_reduction"
+    name="date_limite_reduction"
+    type="date
+    min=" {{ today()->format('Y-m-d') }}"
+    value="{{ old('date_limite_reduction', $jeu?->date_limite_reduction?->format('Y-m-d')) }}">
+@error('date_limite_reduction') <p>{{ $message }}</p> @enderror
+
+
 <button type="submit">{{ __('interface.save') }}</button>

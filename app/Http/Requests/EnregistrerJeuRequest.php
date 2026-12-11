@@ -33,8 +33,22 @@ class EnregistrerJeuRequest extends FormRequest
             'prix' => ['required', 'numeric', 'min:0', 'decimal:0,2'],
             'description' => ['required', 'string', 'min:30', 'max:200'],
             'reduction' => ['required', 'numeric', 'min:0', 'max:75'],
+            'date_limite_reduction' => [
+                'nullable',
+                Rule::requiredIf(fn() => (float)  $this->input('reduction') > 0),
+                'date',
+                'after_or_equal:today',
+            ],
             'categorie' => ['required', 'string', 'in:Horreur,Action,Aventure,RPG'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
+    }
+
+
+    protected function prepareForValidation(): void
+    {
+        if ((float) $this->input('reduction') <= 0) {
+            $this->merge(['date_limite_reduction' => null]);
+        }
     }
 }

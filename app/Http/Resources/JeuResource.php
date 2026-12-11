@@ -20,6 +20,9 @@ class JeuResource extends JsonResource
             'game_name' => $this->nomJeu,
             'description' => $this->description,
             'price' => $this->prix,
+            'discount' => $this->reduction,
+            'discount_end_date' => $this->date_limite_reduction?->format('Y-m-d'),
+            'final_price' => $this->prixFinal(),
             'published_at' => $this->published_at?->toISOString(),
             'image_url' => $this->image_path
                 ? Storage::disk('public')->url($this->image_path) : null,

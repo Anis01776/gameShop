@@ -46,6 +46,7 @@ return [
     ],
     'discount' => 'Discount (%)',
     'price' => 'Price',
+    'discount_end_date' => 'Discount end date',
 
     // errors.403 page
     'access_denied' => 'Access denied',

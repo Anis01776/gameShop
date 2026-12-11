@@ -11,11 +11,14 @@ class Jeu extends Model
     use HasFactory;
     protected $table = 'jeux';
 
-    protected $fillable = ['nomJeu', 'prix', 'description', 'reduction', 'categorie', 'image_path', 'published_at'];
+    protected $fillable = ['nomJeu', 'prix', 'description', 'reduction', 'date_limite_reduction', 'categorie', 'image_path', 'published_at'];
 
     protected function casts(): array
     {
-        return ['published_at' => 'datetime'];
+        return [
+            'date_limite_reduction' => 'date',
+            'published_at' => 'datetime'
+        ];
     }
 
     public function avis(): HasMany
@@ -31,5 +34,16 @@ class Jeu extends Model
     public function boutiques(): HasMany
     {
         return $this->hasMany(Boutique::class, 'jeu_id');
+    }
+
+    public function reductionActive(): bool
+    {
+        return $this->reduction > 0
+            && (bool) $this->date_limite_reduction?->endOfDay()->isFuture();
+    }
+
+    public function prixFinal(): float
+    {
+        return $this->prix - ($this->prix * $this->reduction / 100);
     }
 }
