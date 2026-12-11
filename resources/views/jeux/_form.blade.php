@@ -34,7 +34,7 @@
     min="0"
     max="75"
     step="1"
-    value="{{ old('reduction', $jeu?->reduction ?? 0) }}"
+    value="{{ old('reduction', $jeu?->reductionActive() ? $jeu->reduction : 0) }}"
     @readonly($jeu?->reductionActive())>
 @error('reduction') <p>{{ $message }}</p> @enderror
 
@@ -44,7 +44,7 @@
     name="date_limite_reduction"
     type="date"
     min="{{ today()->format('Y-m-d') }}"
-    value="{{ old('date_limite_reduction', $jeu?->date_limite_reduction?->format('Y-m-d')) }}"
+    value="{{ old('date_limite_reduction', $jeu?->reductionActive() ? $jeu->date_limite_reduction->format('Y-m-d') : '') }}"
     @readonly($jeu?->reductionActive())>
 @error('date_limite_reduction') <p>{{ $message }}</p> @enderror
 

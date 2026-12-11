@@ -12,4 +12,4 @@ Artisan::command('inspire', function () {
 Schedule::call(function () {
     Jeu::whereDate('date_limite_reduction', '<', today())
         ->update(['reduction' => 0, 'date_limite_reduction' => null]);
-})->hourly()->name('expirer-reduction');
+})->everyMinute()->name('expirer-reduction');

@@ -22,7 +22,7 @@
     </div>
 
     <div class="panier-prix">
-        @if ($item->jeu->reduction > 0)
+        @if ($item->jeu->reductionActive())
         <del>
             {{ number_format($item->jeu->prix, 2, ',', ' ') }} $
         </del>

@@ -32,7 +32,7 @@ class EnregistrerJeuRequest extends FormRequest
             ],
             'prix' => ['required', 'numeric', 'min:0', 'decimal:0,2'],
             'description' => ['required', 'string', 'min:30', 'max:200'],
-            'reduction' => ['required', 'numeric', 'min:0', 'max:75'],
+            'reduction' => ['required', 'integer', 'min:0', 'max:75'],
             'date_limite_reduction' => [
                 'nullable',
                 Rule::requiredIf(fn() => (float)  $this->input('reduction') > 0),

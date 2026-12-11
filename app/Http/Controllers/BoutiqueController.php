@@ -37,7 +37,7 @@ class BoutiqueController extends Controller
                 'price_data' => [
                     'currency' => 'cad',
                     'product_data' => ['name' => $panier->jeu->nomJeu],
-                    'unit_amount' => (int) round($panier->jeu->prix * (100 - $panier->jeu->reduction)),
+                    'unit_amount' => (int) round($panier->jeu->prixFinal() * 100),
                 ],
                 'quantity' => 1,
             ])->values()->all(),
@@ -70,7 +70,7 @@ class BoutiqueController extends Controller
 
     public function webhook(Request $request): Response
     {
-        
+
         try {
             $event = Webhook::constructEvent(
                 $request->getContent(),

@@ -42,7 +42,7 @@
 </article>
 
 <div class="prix">
-    @if ($jeu->reduction > 0)
+    @if ($jeu->reductionActive())
     <p>
         {{ __('interface.original_price') }} :
         <del>{{ number_format($jeu->prix, 2) }} $</del>
@@ -60,7 +60,7 @@
 
     <p>
         {{ __('interface.discount_end_date') }} :
-        {{ $jeu->date_limite_reduction->format('Y-m-d') }}
+        {{ $jeu->date_limite_reduction?->format('Y-m-d') }} 
     </p>
     @else
     <p>

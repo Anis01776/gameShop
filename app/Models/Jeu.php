@@ -44,6 +44,10 @@ class Jeu extends Model
 
     public function prixFinal(): float
     {
+        if (!$this->reductionActive()) {
+            return (float) $this->prix;
+        }
+
         return round($this->prix - ($this->prix * $this->reduction / 100), 2);
     }
 }
