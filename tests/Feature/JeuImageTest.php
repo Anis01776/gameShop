@@ -4,35 +4,57 @@ namespace Tests\Feature;
 
 use App\Models\Jeu;
 use App\Models\User;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 class JeuImageTest extends TestCase
 {
-    /**
-     * A basic feature test example.
-     */
-
     use RefreshDatabase;
 
-    public function test_un_jeu_peut_recevoir_une_image(): void
+    private function donnees(array $extra = []): array
     {
-        Storage::fake('public');
-        $user = User::factory()->create(['email_verified_at' => now(), 'role' => 'manager']);
+        return array_replace(['nomJeu' => 'Image Test', 'prix' => 20,
+            'description' => 'Une description suffisamment longue pour le jeu.',
+            'reduction' => 0, 'categorie' => 'RPG'], $extra);
+    }
 
-        $this->actingAs($user)->post(route('jeux.store'), [
-            'nomJeu' => 'Jeu teste',
-            'prix' => 99,
-            'description' => 'description teste de 30 mot ou plus car doit passer',
-            'reduction' => 0,
-            'categorie' => 'Horreur',
-            'image' => UploadedFile::fake()->image('test.png'),
-        ])->assertRedirect();
-
+    public function test_image_est_enregistree_et_remplacee(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_MANAGER]));
+        $response = $this->post(route('jeux.store'), $this->donnees(['image' => UploadedFile::fake()->image('avant.png')]));
         $jeu = Jeu::firstOrFail();
-        $this->assertDatabaseHas('jeux', ['id' => $jeu->id]);
-        Storage::disk('public')->assertExists($jeu->image_path);
+        $response->assertRedirect(route('jeux.show', $jeu));
+        $ancien = $jeu->image_path;
+        Storage::disk('public')->assertExists($ancien);
+        $this->put(route('jeux.update', $jeu), $this->donnees(['image' => UploadedFile::fake()->image('apres.png')]))
+            ->assertRedirect(route('jeux.show', $jeu));
+        $this->assertNotSame($ancien, $jeu->fresh()->image_path);
+        Storage::disk('public')->assertExists($jeu->fresh()->image_path);
+        Storage::disk('public')->assertMissing($ancien);
+    }
+
+    public function test_fichier_non_image_et_image_trop_lourde_sont_refuses(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_MANAGER]));
+        foreach ([UploadedFile::fake()->create('document.pdf', 10, 'application/pdf'),
+            UploadedFile::fake()->image('lourd.png')->size(2049)] as $image) {
+            $this->post(route('jeux.store'), $this->donnees(['image' => $image]))->assertSessionHasErrors('image');
+            $this->assertDatabaseCount('jeux', 0);
+            $this->assertSame([], Storage::disk('public')->allFiles());
+        }
+    }
+
+    public function test_remplacement_invalide_conserve_ancienne_image(): void
+    {
+        $jeu = Jeu::factory()->create($this->donnees(['image_path' => 'jeux/avant.png', 'date_limite_reduction' => null]));
+        Storage::disk('public')->put($jeu->image_path, 'ancienne image');
+        $avant = $jeu->fresh()->getRawOriginal();
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_MANAGER]))
+            ->put(route('jeux.update', $jeu), $this->donnees(['image' => UploadedFile::fake()->create('faux.pdf')]))
+            ->assertSessionHasErrors('image');
+        $this->assertSame($avant, $jeu->fresh()->getRawOriginal());
+        $this->assertSame(['jeux/avant.png'], Storage::disk('public')->allFiles());
     }
 }

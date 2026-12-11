@@ -8,10 +8,10 @@ class CensurerAvisRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can(
+        return $this->user()?->can(
             'censor',
             $this->route('avis')
-        );
+        ) ?? false;
     }
 
     public function rules(): array
