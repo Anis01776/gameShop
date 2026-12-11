@@ -46,6 +46,7 @@ return [
     ],
     'discount' => 'Discount (%)',
     'price' => 'Price',
+    'discount_end_date' => 'Discount end date',
 
     // errors.403 page
     'access_denied' => 'Access denied',
@@ -60,6 +61,15 @@ return [
     'no_purchased' => 'No purchased games.',
     'my_reviews' => 'My reviews',
     'view_review' => 'View my review',
+    'name_updated' => 'Name updated.',
+    'update_name' => 'Update name',
+    'censor' => 'Moderate review',
+    'censorship_reason' => 'Reason for removal',
+    'review_censored' => 'Review removed by a moderator.',
+    'notifications' => 'Notifications',
+    'no_notifications' => 'No notifications.',
+    'game' => 'Game',
+    'censure_by' => 'Moderated by',
 
     // panier.index page 
     'cart' => 'Cart',

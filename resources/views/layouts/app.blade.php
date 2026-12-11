@@ -25,7 +25,13 @@
             </form>
 
             @auth
-            <a href="{{ route('account.show') }}">{{ __('interface.account') }}</a>
+            <a href="{{ route('account.show') }}">
+                {{ __('interface.account') }}
+
+                @if (auth()->user()->unreadNotifications()->exists())
+                ({{ auth()->user()->unreadNotifications()->count() }})
+                @endif
+            </a>
 
             <a href="{{ route('panier.index') }}" class="panier-lien">
                 <img src="{{ asset('images/panier.svg') }}" alt="{{ __('interface.cart') }}" width="24">

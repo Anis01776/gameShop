@@ -47,6 +47,7 @@ return [
     ],
     'discount' => 'Réduction (%)',
     'price' => 'Prix',
+    'discount_end_date' => 'Date limite de la réduction',
 
     // page errors.403
     'access_denied' => 'Accès refusé',
@@ -61,6 +62,15 @@ return [
     'no_purchased' => 'Aucun jeu acheté.',
     'my_reviews' => 'Mes avis',
     'view_review' => 'Voir mon commentaire',
+    'name_updated' => 'Nom mis à jour.',
+    'update_name' => 'Modifier le nom',
+    'censor' => 'Censurer',
+    'censorship_reason' => 'Raison de la censure',
+    'review_censored' => 'Avis censuré.',
+    'notifications' => 'Notifications',
+    'no_notifications' => 'Aucune notification.',
+    'game' => 'Jeu',
+    'censure_by' => 'Censuré par',
 
     // page panier.index
     'cart' => 'Panier',

@@ -3,7 +3,8 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use App\Models\User;
 use Tests\TestCase;
 
@@ -25,6 +26,7 @@ class CreationJeuTest extends TestCase
             'reduction' => 0,
             'categorie' => 'Horreur',
             'published_at' => now(),
+            'image' => UploadedFile::fake()->image('test.png'),
         ]);
 
         $response->assertRedirect();
@@ -62,6 +64,8 @@ class CreationJeuTest extends TestCase
             'reduction' => 10,
             'categorie' => 'Horreur',
             'published_at' => now(),
+            'date_limite_reduction' => '2026-12-12',
+            'image' => UploadedFile::fake()->image('test.png'),
         ])->assertForbidden();
 
         $this->assertDatabaseCount('jeux', 0);
