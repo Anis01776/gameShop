@@ -8,11 +8,16 @@ use Illuminate\Support\Facades\Storage;
 
 abstract class TestCase extends BaseTestCase
 {
+    protected string $uploadDisk;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         Http::preventStrayRequests();
-        Storage::fake('public');
+
+        $this->uploadDisk = (string) config('filesystems.uploads', 'public');
+
+        Storage::fake($this->uploadDisk);
     }
 }

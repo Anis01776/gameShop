@@ -32,7 +32,7 @@
 </div>
 
 @if ($jeu->image_path)
-<img class="jeu-image" src="{{ Storage::disk('public')->url($jeu->image_path) }}"
+<img class="jeu-image" src="{{ Storage::disk(config('filesystems.uploads'))->url($jeu->image_path) }}"
     alt="{{ $jeu->nomJeu }}">
 @endif
 

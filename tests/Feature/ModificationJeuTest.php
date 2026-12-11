@@ -14,7 +14,7 @@ class ModificationJeuTest extends TestCase
 
     private function jeu(): Jeu
     {
-        Storage::disk('public')->put('jeux/original.png', 'image');
+        Storage::disk($this->uploadDisk)->put('jeux/original.png', 'image');
         return Jeu::factory()->create(['nomJeu' => 'Jeu modification', 'reduction' => 0, 'date_limite_reduction' => null, 'image_path' => 'jeux/original.png']);
     }
 
@@ -34,7 +34,7 @@ class ModificationJeuTest extends TestCase
             ->get(route('jeux.edit', $jeu))->assertOk();
         $this->put(route('jeux.update', $jeu), $this->donnees($jeu))->assertRedirect(route('jeux.show', $jeu));
         $this->assertDatabaseHas('jeux', ['id' => $jeu->id, 'prix' => 35.50, 'categorie' => 'Action', 'image_path' => 'jeux/original.png']);
-        Storage::disk('public')->assertExists('jeux/original.png');
+        Storage::disk($this->uploadDisk)->assertExists('jeux/original.png');
     }
 
     public function test_modification_invalide_conserve_le_jeu(): void
@@ -44,7 +44,7 @@ class ModificationJeuTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => User::ROLE_MANAGER]))
             ->put(route('jeux.update', $jeu), $this->donnees($jeu, ['prix' => -5]))->assertSessionHasErrors('prix');
         $this->assertSame($avant, $jeu->fresh()->getRawOriginal());
-        Storage::disk('public')->assertExists('jeux/original.png');
+        Storage::disk($this->uploadDisk)->assertExists('jeux/original.png');
     }
 
     public function test_membre_ne_peut_ni_modifier_ni_supprimer(): void
@@ -55,7 +55,7 @@ class ModificationJeuTest extends TestCase
         $this->put(route('jeux.update', $jeu), $this->donnees($jeu))->assertForbidden();
         $this->delete(route('jeux.destroy', $jeu))->assertForbidden();
         $this->assertSame($avant, $jeu->fresh()->getRawOriginal());
-        Storage::disk('public')->assertExists('jeux/original.png');
+        Storage::disk($this->uploadDisk)->assertExists('jeux/original.png');
     }
 
     public function test_gestionnaire_supprime_jeu_et_dependances(): void
@@ -70,7 +70,7 @@ class ModificationJeuTest extends TestCase
         foreach (['paniers', 'boutiques', 'avis'] as $table) {
             $this->assertDatabaseMissing($table, ['jeu_id' => $jeu->id]);
         }
-        Storage::disk('public')->assertMissing('jeux/original.png');
+        Storage::disk($this->uploadDisk)->assertMissing('jeux/original.png');
     }
 
     public function test_modification_et_suppression_jeu_inexistant(): void
