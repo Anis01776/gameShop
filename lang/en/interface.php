@@ -63,6 +63,13 @@ return [
     'view_review' => 'View my review',
     'name_updated' => 'Name updated.',
     'update_name' => 'Update name',
+    'censor' => 'Moderate review',
+    'censorship_reason' => 'Reason for removal',
+    'review_censored' => 'Review removed by a moderator.',
+    'notifications' => 'Notifications',
+    'no_notifications' => 'No notifications.',
+    'game' => 'Game',
+    'censure_by' => 'Moderated by',
 
     // panier.index page 
     'cart' => 'Cart',

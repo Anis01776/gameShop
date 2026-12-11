@@ -64,6 +64,13 @@ return [
     'view_review' => 'Voir mon commentaire',
     'name_updated' => 'Nom mis à jour.',
     'update_name' => 'Modifier le nom',
+    'censor' => 'Censurer',
+    'censorship_reason' => 'Raison de la censure',
+    'review_censored' => 'Avis censuré.',
+    'notifications' => 'Notifications',
+    'no_notifications' => 'Aucune notification.',
+    'game' => 'Jeu',
+    'censure_by' => 'Censuré par',
 
     // page panier.index
     'cart' => 'Panier',

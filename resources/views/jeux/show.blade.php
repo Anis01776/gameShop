@@ -60,7 +60,7 @@
 
     <p>
         {{ __('interface.discount_end_date') }} :
-        {{ $jeu->date_limite_reduction?->format('Y-m-d') }} 
+        {{ $jeu->date_limite_reduction?->format('Y-m-d') }}
     </p>
     @else
     <p>
@@ -119,6 +119,35 @@
         @method('DELETE')
         <button type="submit">{{ __('interface.delete') }}</button>
     </form>
+    @endcan
+
+    @can('censor', $avis)
+    <details>
+        <summary>{{ __('interface.censor') }}</summary>
+
+        <form method="POST"
+            action="{{ route('avis.censor', $avis) }}">
+
+            @csrf
+            @method('DELETE')
+
+            <label for="raison-{{ $avis->id }}">
+                {{ __('interface.censorship_reason') }}
+            </label>
+
+            <textarea
+                id="raison-{{ $avis->id }}"
+                name="raison"
+                minlength="5"
+                maxlength="500"
+                required></textarea>
+
+            <button type="submit" class="btn-danger">
+                {{ __('interface.censor') }}
+            </button>
+
+        </form>
+    </details>
     @endcan
 </article>
 @empty

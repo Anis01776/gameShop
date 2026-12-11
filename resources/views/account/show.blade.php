@@ -51,4 +51,46 @@
 @empty
 <p>{{ __('interface.no_reviews') }}</p>
 @endforelse
+
+<h2>{{ __('interface.notifications') }}</h2>
+
+@forelse ($user->notifications as $notification)
+
+@if ($notification->type ===
+\App\Notifications\AvisCensureNotification::class)
+
+<article>
+    <h3>{{ __('interface.review_censored') }}</h3>
+
+    <p>
+        {{ __('interface.game') }} :
+        {{ $notification->data['nomJeu'] }}
+    </p>
+
+    <p>
+        {{ __('interface.comment') }} :
+        {{ $notification->data['commentaire'] }}
+    </p>
+
+    <p>
+        {{ __('interface.censorship_reason') }} :
+        {{ $notification->data['raison'] }}
+    </p>
+
+    <p>
+        {{ __('interface.censure_by') }} :
+        {{ $notification->data['user'] ?? '—' }}
+    </p>
+
+    <small>
+        {{ $notification->created_at->format('Y-m-d H:i') }}
+    </small>
+</article>
+
+@endif
+
+@empty
+<p>{{ __('interface.no_notifications') }}</p>
+@endforelse
+
 @endsection

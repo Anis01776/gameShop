@@ -66,4 +66,9 @@ class AvisPolicy
     {
         return false;
     }
+
+    public function censor(User $user, Avis $avis): bool
+    {
+        return $user->role === User::ROLE_MANAGER;
+    }
 }

@@ -90,3 +90,6 @@ Route::post('/stripe/webhook', [BoutiqueController::class, 'webhook'])->name('st
 Route::patch('/compte', [CompteController::class, 'update'])
     ->middleware(['auth', 'verified', 'throttle:6,1'])
     ->name('account.update');
+
+Route::delete('/avis/{avis}/censure', [AvisController::class, 'censor'])
+    ->name('avis.censor');

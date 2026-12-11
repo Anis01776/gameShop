@@ -11,6 +11,10 @@ class CompteController extends Controller
 {
     public function show(Request $request): View
     {
+        $request->user()->unreadNotifications()
+            ->where('type', \App\Notifications\AvisCensureNotification::class)
+            ->update(['read_at' => now()]);
+
         return view('account.show', [
             'user' => $request->user(),
             'avis' => $request->user()->avis()->latest()->get(),
