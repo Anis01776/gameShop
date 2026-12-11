@@ -1,17 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Vérifier votre adresse courriel')
+@section('title', __('interface.verify_email'))
 
 @section('content')
-<h1>Vérifiez votre adresse courriel</h1>
-<p>Un lien de vérification vous a été envoyé par courriel.</p>
-
-@if (session('status'))
-<p>{{ session('status') }}</p>
-@endif
+<h1>{{ __('interface.verify_email') }}</h1>
+<p>{{ __('interface.verification_sent') }}</p>
 
 <form method="post" action="{{ route('verification.send') }}">
     @csrf
-    <button type="submit">Renvoyer le lien</button>
+    <button type="submit">{{ __('interface.resend_link') }}</button>
 </form>
 @endsection

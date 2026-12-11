@@ -35,15 +35,34 @@ class EnregistrerJeuApiRequest extends FormRequest
             'nomJeu' => [
                 $presence,
                 'string',
-                'max:50',
+                'max:30',
                 Rule::unique('jeux', 'nomJeu')->ignore($this->route('jeu'))
             ],
-            'prix' => [$presence, 'numeric', 'min:1'],
-            'description' => [$presence, 'string', 'max:150'],
-            'reduction' => [$presence, 'boolean'],
-            'prixRabais' => ['sometimes', 'nullable', 'numeric', 'min:0', 'lte:prix'],
-            'categorie' => [$presence, 'string', 'max:50'],
-            'image' => ['sometimes', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'prix' => [$presence, 'numeric', 'min:0', 'decimal:0,2'],
+            'description' => [$presence, 'string', 'min:30', 'max:200'],
+            'reduction' => [$presence, 'integer', 'min:0', 'max:75'],
+            'date_limite_reduction' => [
+                'nullable',
+                Rule::requiredIf(function () {
+                    if ($this->has('reduction')) {
+                        return (float) $this->input('reduction') > 0;
+                    }
+
+                    // empêche d'effacer la date d'un jeu encore en réduction
+                    return $this->has('date_limite_reduction')
+                        && $this->route('jeu')?->reduction > 0;
+                }),
+                'date',
+                'after_or_equal:today',
+            ],
+            'categorie' => [$presence, 'string', 'in:Horreur,Action,Aventure,RPG'],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('reduction') && (float) $this->input('reduction') <= 0) {
+            $this->merge(['date_limite_reduction' => null]);
+        }
     }
 }

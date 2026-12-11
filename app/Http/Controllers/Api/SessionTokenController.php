@@ -22,7 +22,7 @@ class SessionTokenController extends Controller
         if (! Auth::once($credentials)) {
             throw ValidationException::withMessages(
                 [
-                    'email' => 'Identifiants Invalide',
+                    'email' => __('interface.invalid_credentials'),
                 ]
             );
         }

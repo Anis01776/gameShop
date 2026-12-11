@@ -1,27 +1,53 @@
-/* ========================================
-   1. Variables et réinitialisation
-======================================== */
+/* ==========================================================
+   GameShop — app.css (nouvelle version)
+   Direction : « arcade de nuit » — fond encre bleu-noir,
+   accent citron électrique, touches de violet et de cyan.
+   Toutes les classes des vues Blade existantes sont conservées.
+========================================================== */
 
+/* ==========================================================
+   1. VARIABLES
+========================================================== */
 :root {
-    --color-bg: #f5f6f8;
-    --color-surface: #ffffff;
-    --color-text: #20242c;
-    --color-muted: #697386;
-    --color-primary: #4f46e5;
-    --color-primary-hover: #4338ca;
-    --color-primary-soft: #eef2ff;
-    --color-border: #e4e7ec;
-    --color-danger: #dc3545;
-    --color-danger-hover: #b42332;
-    --color-star: #d97706;
-    --radius: 12px;
-    --shadow: 0 4px 18px rgba(20, 25, 40, 0.05);
-    --shadow-hover: 0 10px 28px rgba(20, 25, 40, 0.09);
-    --page-width: 1200px;
-    --page-gutter: max(5%, calc((100% - var(--page-width)) / 2));
+    --bg-primary: #0b0d14;
+    --bg-secondary: #12151f;
+    --bg-card: #171b28;
+    --bg-hover: #1f2434;
+    --bg-input: #0f121b;
+
+    --text-primary: #eef1f8;
+    --text-secondary: #98a1b8;
+    --text-on-accent: #10130a;
+
+    --accent: #c6f432;
+    --accent-hover: #d8ff55;
+    --accent-soft: rgba(198, 244, 50, .12);
+    --violet: #8b5cf6;
+    --cyan: #22d3ee;
+    --star: #fbbf24;
+
+    --danger: #ef4444;
+    --danger-hover: #f87171;
+    --success: #22c55e;
+
+    --border: #262b3d;
+    --border-strong: #353b52;
+
+    --radius: 14px;
+    --radius-sm: 9px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    --transition: .2s ease;
+
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
 }
 
+/* ==========================================================
+   2. BASE
+========================================================== */
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -30,690 +56,871 @@ html {
 }
 
 body {
-    margin: 0;
-    background: var(--color-bg);
-    color: var(--color-text);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        sans-serif;
-    font-size: 16px;
+    font-family: var(--font);
+    background:
+        radial-gradient(900px 500px at 85% -10%, rgba(139, 92, 246, .16), transparent 60%),
+        radial-gradient(700px 400px at -10% 0%, rgba(34, 211, 238, .08), transparent 60%),
+        var(--bg-primary);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
     line-height: 1.6;
-}
-
-img {
-    display: block;
-    max-width: 100%;
-    height: auto;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
-    color: var(--color-primary);
+    color: inherit;
     text-decoration: none;
-    transition: color 0.2s ease;
 }
 
-a:hover {
-    color: var(--color-primary-hover);
-    text-decoration: underline;
+main a:not(.btn):not(.btn-secondaire):not(.btn-danger):hover {
+    color: var(--accent);
 }
 
 h1,
 h2,
 h3 {
-    margin-top: 0;
-    line-height: 1.25;
-    letter-spacing: -0.025em;
+    line-height: 1.2;
+    letter-spacing: -.02em;
 }
 
 h1 {
-    margin-bottom: 1.5rem;
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-size: 2.1rem;
+    font-weight: 800;
+    margin-bottom: 22px;
 }
 
 h2 {
     font-size: 1.35rem;
+    font-weight: 700;
+    margin: 32px 0 16px;
+}
+
+h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
 }
 
 p {
-    margin-top: 0;
+    color: var(--text-secondary);
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
 }
 
 ::selection {
-    background: #e0e7ff;
-    color: #312e81;
+    background: var(--accent);
+    color: var(--text-on-accent);
 }
 
-
-/* ========================================
-   2. En-tête : une seule barre
-   [Logo] ········ [Liens] | [Langue]
-======================================== */
-
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    border-bottom: 1px solid var(--color-border);
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: saturate(180%) blur(10px);
-}
-
-.site-header__inner {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    width: min(var(--page-width), 90%);
-    min-height: 64px;
-    margin: 0 auto;
-}
-
-/* Logo / nom du site */
-.brand {
-    margin-right: auto;
-    color: var(--color-text);
-    font-size: 1.2rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-}
-
-.brand:hover {
-    color: var(--color-primary);
-    text-decoration: none;
-}
-
-/* Liens de navigation */
-.site-nav {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.site-nav form {
-    margin: 0;
-}
-
-.site-nav a,
-.site-nav button {
-    padding: 8px 14px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--color-muted);
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.4;
-}
-
-.site-nav a:hover,
-.site-nav button:hover {
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
-    text-decoration: none;
-}
-
-/* Bouton d'appel à l'action (Inscription) */
-.site-nav a.nav-cta {
-    background: var(--color-primary);
-    color: #ffffff;
-}
-
-.site-nav a.nav-cta:hover {
-    background: var(--color-primary-hover);
-    color: #ffffff;
-}
-
-/* Sélecteur de langue discret */
-.locale-form {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    padding-left: 16px;
-    border-left: 1px solid var(--color-border);
-}
-
-.locale-form select {
-    width: auto;
-    min-width: 0;
-    min-height: 36px;
-    padding: 4px 10px;
-    border-color: transparent;
-    background-color: transparent;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.locale-form select:hover {
-    background-color: var(--color-primary-soft);
-}
-
-.locale-form button {
-    padding: 6px 10px;
-}
-
-/* Texte accessible, invisible à l'écran */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-
-/* ========================================
-   3. Contenu principal
-======================================== */
-
-main {
-    width: min(var(--page-width), 90%);
-    min-height: 70vh;
-    margin: 40px auto 48px;
-}
-
-main > p {
-    max-width: 70ch;
-}
-
-/* Message de session (->with('status', ...)) */
-.flash {
-    margin-bottom: 24px;
-    padding: 14px 18px;
-    border: 1px solid #bbf7d0;
-    border-radius: var(--radius);
-    background: #f0fdf4;
-    color: #166534;
-    font-weight: 600;
-}
-
-
-/* ========================================
-   4. Boutons, liens-boutons et champs
-======================================== */
-
+/* ==========================================================
+   3. BOUTONS (liens .btn et <button>, même hauteur)
+========================================================== */
 button,
-input,
-textarea,
-select {
-    font: inherit;
-}
-
-button {
+.btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 10px 18px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background: var(--color-primary);
-    color: #ffffff;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease,
-        color 0.2s ease, transform 0.2s ease;
-}
-
-button:hover {
-    background: var(--color-primary-hover);
-}
-
-button:active {
-    transform: scale(0.98);
-}
-
-/* Liens d'action dans le contenu
-   (Créer un jeu, Modifier, Administration, Retour…) */
-main > a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 8px 12px 0;
-    padding: 10px 18px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background: var(--color-primary);
-    color: #ffffff;
-    font-weight: 600;
-    vertical-align: middle;
-    transition: background 0.2s ease, transform 0.2s ease;
-}
-
-main > a:hover {
-    background: var(--color-primary-hover);
-    color: #ffffff;
-    text-decoration: none;
-}
-
-main > a:active {
-    transform: scale(0.98);
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-    outline: 3px solid #a5b4fc;
-    outline-offset: 3px;
-}
-
-input:not([type="checkbox"]):not([type="hidden"]),
-textarea,
-select {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 12px;
-    border: 1px solid #d0d5dd;
-    border-radius: 8px;
-    background: var(--color-surface);
-    color: var(--color-text);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-}
-
-textarea {
-    min-height: 150px;
-    resize: vertical;
-}
-
-input[type="file"] {
-    padding: 8px;
-}
-
-input[type="file"]::file-selector-button {
-    margin-right: 12px;
-    padding: 6px 12px;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-input[type="checkbox"] {
-    width: 17px;
-    height: 17px;
-    accent-color: var(--color-primary);
-    cursor: pointer;
-}
-
-main label {
-    display: block;
-    margin-bottom: 7px;
-    font-weight: 600;
-    font-size: 0.94rem;
-}
-
-main label:has(input[type="checkbox"]) {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-}
-
-
-/* ========================================
-   5. Formulaires (connexion, inscription,
-      création, modification, vérification)
-======================================== */
-
-/* Tous les formulaires du contenu sont des cartes,
-   sauf celui de suppression (voir section 8). */
-main > form:not(:has(input[name="_method"][value="DELETE"])) {
-    display: flex;
-    flex-direction: column;
-    max-width: 640px;
-    margin-bottom: 24px;
-    padding: 28px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
-    box-shadow: var(--shadow);
-}
-
-/* Espacement entre les groupes label + champ */
-main > form > label:not(:first-child),
-main > form > .g-recaptcha {
-    margin-top: 18px;
-}
-
-/* Messages d'erreur de validation */
-main > form p {
-    margin: 6px 0 0;
-    color: var(--color-danger);
-    font-size: 0.88rem;
-}
-
-main > form button[type="submit"] {
-    align-self: flex-start;
-    margin-top: 24px;
-}
-
-main > form .g-recaptcha {
-    max-width: 100%;
-    overflow-x: auto;
-}
-
-
-/* ========================================
-   6. Liste des jeux
-======================================== */
-
-.jeux-grille {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    margin: 28px 0;
-}
-
-.jeux-grille article {
-    min-width: 0;
-    padding: 24px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
-    box-shadow: var(--shadow);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.jeux-grille article:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-hover);
-}
-
-.jeux-grille h2 {
     margin: 0;
-    overflow-wrap: anywhere;
+    padding: 10px 20px;
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: .92rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition),
+        box-shadow var(--transition), border-color var(--transition);
 }
 
-.jeux-grille h2 a {
-    color: var(--color-text);
+button:hover,
+.btn:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 6px 20px rgba(198, 244, 50, .22);
+    transform: translateY(-1px);
 }
 
-.jeux-grille h2 a:hover {
-    color: var(--color-primary);
-    text-decoration: none;
-}
-
-/* Message « Aucun jeu publié » */
-.jeux-grille > p {
-    grid-column: 1 / -1;
-    margin: 0;
-    padding: 24px;
-    border: 1px dashed #d0d5dd;
-    border-radius: var(--radius);
-    color: var(--color-muted);
-    text-align: center;
-}
-
-
-/* ========================================
-   7. Recherche dynamique
-======================================== */
-
-#search {
-    max-width: 600px;
-    margin-bottom: 10px;
-}
-
-#search-status {
-    min-height: 24px;
-    margin: 8px 0;
-    color: var(--color-muted);
-    font-size: 0.92rem;
-}
-
-#search-results {
-    display: grid;
-    gap: 10px;
-    max-width: 600px;
-    margin: 0 0 24px;
-    padding: 0;
-    list-style: none;
-}
-
-#search-results li {
-    padding: 14px 16px;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: var(--color-surface);
-}
-
-#search-results li a {
-    font-weight: 600;
-}
-
-#search-results:empty {
-    display: none;
-}
-
-
-/* ========================================
-   8. Page de détails d'un jeu
-======================================== */
-
-/* Bouton de suppression (formulaire à côté du lien « Modifier ») */
-main > form:has(input[name="_method"][value="DELETE"]) {
-    display: inline-block;
-    margin: 0 0 12px;
-    vertical-align: middle;
-}
-
-main > form:has(input[name="_method"][value="DELETE"]) button {
-    background: var(--color-danger);
-}
-
-main > form:has(input[name="_method"][value="DELETE"]) button:hover {
-    background: var(--color-danger-hover);
-}
-
-main > img {
-    width: 100%;
-    max-height: 460px;
-    margin: 24px 0;
-    border-radius: var(--radius);
-    object-fit: contain;
-    background: #e9ebef;
-}
-
-main > article {
-    padding: 28px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
-    box-shadow: var(--shadow);
-}
-
-main > article h1 {
-    margin-bottom: 14px;
-}
-
-main > article p {
-    margin-bottom: 0;
-    color: var(--color-muted);
-    overflow-wrap: anywhere;
-}
-
-/* Commentaires */
-
-main > h2 {
-    margin: 38px 0 18px;
-}
-
-main > h2 ~ article {
-    margin-bottom: 14px;
-    padding: 20px 24px;
+button:active,
+.btn:active {
+    transform: translateY(0);
     box-shadow: none;
 }
 
-main > h2 ~ article h3 {
-    margin-bottom: 8px;
-    color: var(--color-star);
+/* secondaire */
+button.btn-secondaire,
+.btn.btn-secondaire {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-strong);
 }
 
-main > h2 ~ article p {
-    color: var(--color-text);
+button.btn-secondaire:hover,
+.btn.btn-secondaire:hover {
+    background: var(--bg-hover);
+    border-color: var(--text-secondary);
+    box-shadow: none;
 }
 
-main > h2 ~ p {
-    color: var(--color-muted);
+/* danger */
+button.btn-danger,
+.btn.btn-danger {
+    background: transparent;
+    color: var(--danger-hover);
+    border-color: rgba(239, 68, 68, .45);
 }
 
-
-/* ========================================
-   9. Pagination Laravel (vue Tailwind par défaut,
-      rendue sans Tailwind)
-======================================== */
-
-nav[role="navigation"] {
-    margin: 32px 0;
+button.btn-danger:hover,
+.btn.btn-danger:hover {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, .25);
 }
 
-/* Version mobile « Précédent / Suivant » : doublon, on la masque */
-nav[role="navigation"] > div:first-child {
-    display: none;
-}
-
-nav[role="navigation"] > div:last-child {
+/* ==========================================================
+   4. BARRE DE NAVIGATION
+========================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 24px;
+    gap: 14px;
+    padding: 12px 32px;
+    background: rgba(11, 13, 20, .82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
 }
 
-nav[role="navigation"] p {
+.logo {
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.logo::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    border-radius: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 14px var(--accent);
+    transform: rotate(45deg);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links>a:not(.btn):not(.panier-lien) {
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: .92rem;
+    transition: color var(--transition), background var(--transition);
+}
+
+.nav-links>a:not(.btn):not(.panier-lien):hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+}
+
+.navbar form,
+.inline-form {
     margin: 0;
-    color: var(--color-muted);
-    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
-nav[role="navigation"] svg {
-    width: 18px;
-    height: 18px;
+/* libellé de langue masqué visuellement mais lisible par les lecteurs d'écran */
+.lang-form label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
-nav[role="navigation"] a,
-nav[role="navigation"] [aria-current="page"] > span,
-nav[role="navigation"] [aria-disabled="true"] > span {
+.lang-form select {
+    width: auto;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: .88rem;
+}
+
+.lang-form button,
+.inline-form button {
+    padding: 8px 14px;
+    font-size: .85rem;
+}
+
+.panier-lien {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-width: 40px;
-    min-height: 40px;
-    margin: 3px;
-    padding: 8px 12px;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: var(--color-surface);
-    color: var(--color-text);
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    transition: background var(--transition);
 }
 
-nav[role="navigation"] a:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-    text-decoration: none;
+.panier-lien:hover {
+    background: var(--bg-hover);
 }
 
-nav[role="navigation"] [aria-current="page"] > span {
-    border-color: var(--color-primary);
-    background: var(--color-primary);
-    color: #ffffff;
+.panier-lien img {
+    filter: invert(1);
+}
+
+/* retire si l'icône est déjà claire */
+.panier-lien span {
+    min-width: 22px;
+    text-align: center;
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+/* ==========================================================
+   5. FORMULAIRES
+========================================================== */
+label {
+    display: block;
+    margin: 16px 0 6px;
+    color: var(--text-secondary);
+    font-size: .85rem;
     font-weight: 600;
+    letter-spacing: .02em;
 }
 
-nav[role="navigation"] [aria-disabled="true"] > span {
-    color: var(--color-muted);
-    opacity: 0.6;
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 500px;
+    padding: 11px 14px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    transition: border-color var(--transition), box-shadow var(--transition);
 }
 
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--border-strong);
+}
 
-/* ========================================
-   10. Responsive
-======================================== */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
 
-@media (max-width: 900px) {
-    .jeux-grille {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+input::placeholder,
+textarea::placeholder {
+    color: #5d6580;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    vertical-align: -3px;
+    accent-color: var(--accent);
+}
+
+input[type="search"] {
+    border-radius: 999px;
+    padding-left: 18px;
+}
+
+input[type="file"] {
+    padding: 8px;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 14px;
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+select {
+    cursor: pointer;
+}
+
+/* Pages connexion, inscription, création / édition de jeu, etc. */
+main>form {
+    max-width: 520px;
+    padding: 8px 28px 28px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+main>form input,
+main>form select,
+main>form textarea {
+    max-width: none;
+}
+
+main>form button[type="submit"] {
+    margin-top: 22px;
+}
+
+/* messages d'erreur de validation (<p> placés dans les formulaires) */
+form p,
+.erreur,
+p[role="alert"] {
+    margin-top: 6px;
+    color: var(--danger-hover);
+    font-size: .85rem;
+}
+
+.g-recaptcha {
+    margin-top: 18px;
+}
+
+/* ==========================================================
+   6. MESSAGE (popup)
+========================================================== */
+.popup {
+    position: fixed;
+    top: 76px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--success);
+    color: #05260f;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    animation: disparait 3.5s forwards;
+}
+
+@keyframes disparait {
+
+    0%,
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* ==========================================================
+   7. LISTE DES JEUX
+========================================================== */
+
+.jeux-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    margin: 28px 0;
+}
+
+.jeux-grille>p {
+    grid-column: 1 / -1;
+}
+
+article.jeu-carte {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform var(--transition), border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+article.jeu-carte:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .45),
+        0 0 0 1px var(--accent-soft);
+}
+
+/* Image du jeu */
+article.jeu-carte img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+article.jeu-carte:hover img {
+    transform: scale(1.04);
+}
+
+/* Titre */
+.jeu-carte h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.jeu-carte h2 a {
+    display: block;
+    padding: 16px 18px 18px;
+}
+
+.jeu-carte h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Recherche */
+#search-status {
+    margin-top: 10px;
+    min-height: 1.4em;
+    font-size: .88rem;
+}
+
+/* ==========================================================
+   8. PAGE D'UN JEU
+========================================================== */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.actions form {
+    margin: 0;
+    display: flex;
+}
+
+/* « Jeu acheté » / « Dans le panier » : simples liens → pastilles */
+.actions>a:not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 18px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(198, 244, 50, .35);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .92rem;
+}
+
+main .actions>a:not(.btn):hover {
+    background: var(--accent);
+    color: var(--text-on-accent);
+}
+
+.jeu-image {
+    display: block;
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
+
+article {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+article h1 {
+    font-size: 2.3rem;
+    margin-bottom: 12px;
+}
+
+article h3 {
+    color: var(--star);
+    margin-bottom: 6px;
+}
+
+article p {
+    color: var(--text-secondary);
+}
+
+article>form {
+    margin-top: 12px;
+}
+
+/* bouton « Supprimer » d'un avis (pas de classe dans la vue) → style danger */
+article>form button {
+    background: transparent;
+    color: var(--danger-hover);
+    border-color: rgba(239, 68, 68, .45);
+}
+
+article>form button:hover {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, .25);
+}
+
+/* Commentaires : formulaires repliables */
+details {
+    margin: 14px 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+details[open] {
+    border-color: var(--border-strong);
+}
+
+summary {
+    padding: 11px 16px;
+    font-weight: 600;
+    font-size: .92rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: color var(--transition);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 8px;
+    color: var(--accent);
+    transition: transform var(--transition);
+}
+
+details[open]>summary::before {
+    transform: rotate(90deg);
+}
+
+summary:hover {
+    color: var(--accent);
+}
+
+details>form {
+    padding: 4px 16px 16px;
+}
+
+details select {
+    width: auto;
+    margin-bottom: 10px;
+}
+
+details textarea {
+    max-width: none;
+    margin-bottom: 12px;
+}
+
+details>form button {
+    margin-top: 0;
+}
+
+/* ==========================================================
+   9. PANIER
+========================================================== */
+.panier-ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    max-width: 800px;
+    margin: 0 auto 12px;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color var(--transition);
+}
+
+.panier-ligne:hover {
+    border-color: var(--border-strong);
+}
+
+.panier-ligne form {
+    margin: 0;
+    display: flex;
+}
+
+.panier-nom {
+    font-weight: 700;
+}
+
+.panier-prix {
+    color: var(--accent);
+    font-weight: 800;
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.panier-total {
+    max-width: 800px;
+    margin: 24px auto 16px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border-strong);
+    text-align: right;
+    font-size: 1.3rem;
+    color: var(--text-primary);
+}
+
+.panier-total strong {
+    font-weight: 800;
+}
+
+.panier-vide {
+    text-align: center;
+    padding: 56px 0;
+    font-size: 1.05rem;
+}
+
+/* bouton « Acheter » aligné à droite, sans carte autour */
+.panier-total+form {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
+.panier-total+form button[type="submit"] {
+    margin-top: 0;
+    padding: 13px 34px;
+    font-size: 1rem;
+}
+
+/* ==========================================================
+   10. RESPONSIVE
+========================================================== */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.65rem;
     }
 
     main {
-        margin: 32px auto 40px;
-    }
-}
-
-@media (max-width: 600px) {
-    .site-header__inner {
-        flex-wrap: wrap;
-        gap: 4px 12px;
-        min-height: 0;
-        padding: 10px 0;
+        padding: 24px 16px 60px;
     }
 
-    .site-nav {
-        order: 3;
-        flex-basis: 100%;
-        margin-left: -14px;
+    .navbar {
+        padding: 10px 16px;
     }
 
-    .locale-form {
-        padding-left: 0;
-        border-left: 0;
-    }
-
-    main {
-        width: 92%;
-        margin: 24px auto 32px;
+    .nav-links {
+        gap: 6px;
     }
 
     .jeux-grille {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
         gap: 14px;
     }
 
-    .jeux-grille article,
-    main > article,
-    main > form:not(:has(input[name="_method"][value="DELETE"])) {
-        padding: 20px;
+    .jeu-carte h2 a {
+        padding: 12px 14px 14px;
     }
 
-    main > img {
-        max-height: 300px;
+    article {
+        padding: 18px;
     }
 
-    main > form button[type="submit"] {
-        align-self: stretch;
+    article h1 {
+        font-size: 1.75rem;
     }
 
-    nav[role="navigation"] > div:last-child {
+    main>form {
+        padding: 4px 18px 22px;
+    }
+
+    .panier-ligne {
+        flex-wrap: wrap;
+    }
+
+    .panier-total,
+    .panier-total+form {
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
         justify-content: center;
-        text-align: center;
     }
 
-    button {
-        max-width: 100%;
+    .lang-form select {
+        max-width: 110px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
         scroll-behavior: auto !important;
-        transition: none !important;
-        animation: none !important;
     }
+
+    .popup {
+        animation: none;
+    }
+}
+
+.panier-image {
+    width: 75px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.panier-ligne {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.panier-info {
+    flex: 1;
+}
+
+/* ==========================================================
+   AJOUTS : .prix (jeux/show) et .avis-compte (account/show)
+========================================================== */
+
+.prix {
+    display: inline-block;
+    margin: 8px 0 24px;
+    padding: 16px 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.prix p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+.prix del {
+    color: var(--text-secondary);
+}
+
+.prix span {
+    padding: 2px 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    font-weight: 800;
+}
+
+.avis-compte {
+    margin-bottom: 14px;
+    padding: 18px 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--violet);
+    border-radius: var(--radius-sm);
+}
+
+.avis-compte h3 {
+    margin-bottom: 6px;
+}
+
+.avis-compte p {
+    margin-bottom: 10px;
+}
+
+.flash {
+    margin-bottom: 20px;
+    padding: 12px 18px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(198, 244, 50, .35);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+#modal-confirm {
+    border: none;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: auto;
+}
+
+#modal-confirm::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+input[readonly] {
+    background-color: #e5e5e5;
+    color: #666;
+    cursor: not-allowed;
 }

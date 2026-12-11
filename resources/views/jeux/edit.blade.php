@@ -1,8 +1,8 @@
 @extends('layouts.app')
-@section('title','Modifier un jeu')
+@section('title',__('interface.edit_game'))
 
 @section('content')
-<h1>Modifier un jeu</h1>
+<h1>{{ __('interface.edit_game') }}</h1>
 
 <form method="post" action="{{ route('jeux.update', $jeu) }}" enctype="multipart/form-data">
     @method('PATCH')

@@ -9,6 +9,17 @@ services:
       db:
         condition: service_healthy
 
+  scheduler:
+    build: .
+    command: php artisan schedule:work
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
   db:
     image: mysql:8.4
     ports:
@@ -26,6 +37,14 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+  node:
+    image: node:26-alpine
+    profiles: ['frontend']
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    ports:
+      - '5173:5173'
 
 volumes:
   laravel_mysql_data:

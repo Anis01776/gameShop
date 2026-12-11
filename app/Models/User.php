@@ -15,7 +15,7 @@ class User extends Authenticatable implements MustVerifyEmail
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
-    public const ROLE_MEMBER = 'member';
+    public const ROLE_MEMBER = 'user';
     public const ROLE_MANAGER = 'manager';
 
     /**
@@ -55,5 +55,15 @@ class User extends Authenticatable implements MustVerifyEmail
     public function avis(): HasMany
     {
         return $this->hasMany(Avis::class, 'user_id');
+    }
+
+    public function paniers(): HasMany
+    {
+        return $this->hasMany(Panier::class, 'user_id');
+    }
+
+    public function boutiques(): HasMany
+    {
+        return $this->hasMany(Boutique::class, 'user_id');
     }
 }

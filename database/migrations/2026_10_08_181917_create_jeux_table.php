@@ -14,10 +14,9 @@ return new class extends Migration
         Schema::create('jeux', function (Blueprint $table) {
             $table->id();
             $table->string('nomJeu')->unique();
-            $table->double('prix');
+            $table->decimal('prix', 10, 2);
             $table->string('description');
-            $table->tinyInteger('reduction');
-            $table->double('prixRabais')->unsigned()->nullable();
+            $table->integer('reduction')->default(0);
             $table->string('categorie');
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
