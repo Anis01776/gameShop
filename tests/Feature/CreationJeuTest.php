@@ -33,7 +33,7 @@ class CreationJeuTest extends TestCase
         $this->assertEquals(49.99, $jeu->prix);
         $this->assertSame('RPG', $jeu->categorie);
         $this->assertNotNull($jeu->published_at);
-        Storage::disk('public')->assertExists($jeu->image_path);
+        Storage::disk($this->uploadDisk)->assertExists($jeu->image_path);
     }
 
     public function test_creation_invalide_necrit_rien(): void
@@ -44,7 +44,7 @@ class CreationJeuTest extends TestCase
             'reduction' => 76, 'categorie' => 'Inconnue', 'image' => null,
         ]))->assertSessionHasErrors(['nomJeu', 'prix', 'description', 'reduction', 'categorie', 'image']);
         $this->assertDatabaseCount('jeux', 0);
-        $this->assertSame([], Storage::disk('public')->allFiles());
+        $this->assertSame([], Storage::disk($this->uploadDisk)->allFiles());
     }
 
     public function test_membre_ne_peut_pas_creer_de_jeu(): void
@@ -52,7 +52,7 @@ class CreationJeuTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => 'user']))->get(route('jeux.create'))->assertForbidden();
         $this->post(route('jeux.store'), $this->donnees())->assertForbidden();
         $this->assertDatabaseCount('jeux', 0);
-        $this->assertSame([], Storage::disk('public')->allFiles());
+        $this->assertSame([], Storage::disk($this->uploadDisk)->allFiles());
     }
 
     public function test_invite_ne_peut_pas_creer_de_jeu(): void

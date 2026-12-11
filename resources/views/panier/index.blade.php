@@ -9,7 +9,7 @@
     @if ($item->jeu->image_path)
     <img
         class="panier-image"
-        src="{{ Storage::disk('public')->url($item->jeu->image_path) }}"
+        src="{{ Storage::disk(config('filesystems.uploads'))->url($item->jeu->image_path) }}"
         alt="{{ $item->jeu->nomJeu }}">
     @endif
 

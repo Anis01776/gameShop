@@ -40,14 +40,17 @@ class JeuController extends Controller
     public function store(EnregistrerJeuRequest $request): RedirectResponse
     {
         Gate::authorize('create', Jeu::class);
+
+        $uploadDisk = (string) config('filesystems.uploads', 'public');
+
         $data = $request->safe()->except('image');
-        $path = $request->file('image')?->store('jeux', 'public');
+        $path = $request->file('image')?->store('jeux', $uploadDisk);
 
         try {
             $jeu = Jeu::create([...$data, 'image_path' => $path, 'published_at' => now(),]);
         } catch (Throwable $exception) {
             if ($path) {
-                Storage::disk('public')->delete($path);
+                Storage::disk($uploadDisk)->delete($path);
             }
             throw $exception;
         }
@@ -86,21 +89,24 @@ class JeuController extends Controller
     public function update(EnregistrerJeuRequest $request, Jeu $jeu): RedirectResponse
     {
         Gate::authorize('update', $jeu);
+
+        $uploadDisk = (string) config('filesystems.uploads', 'public');
+
         $data = $request->safe()->except('image');
-        $newPath = $request->file('image')?->store('jeux', 'public');
+        $newPath = $request->file('image')?->store('jeux', $uploadDisk);
         $oldPath = $jeu->image_path;
 
         try {
             $jeu->update([...$data, ...($newPath ? ['image_path' => $newPath] : [])]);
         } catch (Throwable $exception) {
             if ($newPath) {
-                Storage::disk('public')->delete($newPath);
+                Storage::disk($uploadDisk)->delete($newPath);
             }
             throw $exception;
         }
 
         if ($newPath && $oldPath) {
-            Storage::disk('public')->delete($oldPath);
+            Storage::disk($uploadDisk)->delete($oldPath);
         }
 
         return redirect()->route('jeux.show', $jeu)
@@ -115,11 +121,13 @@ class JeuController extends Controller
     {
         Gate::authorize('delete', $jeu);
 
+        $uploadDisk = (string) config('filesystems.uploads', 'public');
+
         $imagePath = $jeu->image_path;
         $jeu->delete();
 
         if ($imagePath) {
-            Storage::disk('public')->delete($imagePath);
+            Storage::disk($uploadDisk)->delete($imagePath);
         }
 
         return redirect()->route('jeux.index')

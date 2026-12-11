@@ -24,7 +24,8 @@
     @forelse ($jeux as $jeu)
     <article class="jeu-carte">
         @if ($jeu->image_path)
-        <img src="{{ Storage::disk('public')->url($jeu->image_path) }}" alt="{{ $jeu->image_path }}">
+        <img src="{{ Storage::disk(config('filesystems.uploads'))->url($jeu->image_path) }}"
+            alt="{{ $jeu->image_path }}">
         @endif
         <h2><a href="{{ route('jeux.show', $jeu) }}">{{ $jeu->nomJeu }}</a></h2>
     </article>
