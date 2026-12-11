@@ -1,40 +1,23 @@
-name: Tester Laravel
-
-on:
-  push:
-  pull_request:
-
-permissions:
-  contents: read
-
+name: Laravel CI
+on: [push, pull_request]
 jobs:
   tests:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        suite: [Unit, Feature]
-
     steps:
-      - uses: actions/checkout@v7
-
-      - name: Compiler l'interface Vue
-        run: >-
-          docker run --rm
-          --volume "${{ github.workspace }}:/workspace"
-          --workdir /workspace
-          node:26-alpine
-          sh -c "npm ci && npm run build"
-
-      - name: Construire l'image
-        run: docker build -t application-laravel:${{ github.sha }} .
-
-      - name: Exécuter les tests
-        run: >-
-          docker run --rm
-          -e APP_ENV=testing
-          -e APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
-          -e DB_CONNECTION=sqlite
-          -e DB_DATABASE=:memory:
-          -e MAIL_MAILER=array
-          application-laravel:${{ github.sha }}
-          sh -c "touch .env && php artisan test --testsuite=${{ matrix.suite }}"
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_sqlite, sqlite3, gd, curl, dom, xml, fileinfo
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env
+      - run: php artisan key:generate
+      - run: npm ci
+      - run: npm run build
+      - run: php artisan config:clear
+      - run: php artisan test

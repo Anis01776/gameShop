@@ -2,85 +2,80 @@
 
 namespace Tests\Feature;
 
+use App\Models\Jeu;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use App\Models\User;
-use Tests\TestCase;
 
 class CreationJeuTest extends TestCase
 {
-    /**
-     * A basic feature test example.
-     */
     use RefreshDatabase;
 
-    public function test_une_personne_connecte_peut_creer_un_jeu(): void
+    private function donnees(array $modifications = []): array
     {
-        $user = User::factory()->create(['email_verified_at' => now(), 'role' => 'manager']);
-
-        $response = $this->actingAs($user)->post(route('jeux.store'), [
-            'nomJeu' => 'Jeu teste',
-            'prix' => 99,
-            'description' => 'description teste de 30 mot ou plus car doit passer',
-            'reduction' => 0,
-            'categorie' => 'Horreur',
-            'published_at' => now(),
-            'image' => UploadedFile::fake()->image('test.png'),
-        ]);
-
-        $response->assertRedirect();
-        $this->assertDatabaseHas('jeux', [
-            'nomJeu' => 'Jeu teste',
-            'prix' => 99,
-            'description' => 'description teste de 30 mot ou plus car doit passer',
-            'reduction' => 0,
-            'categorie' => 'Horreur',
-        ]);
+        return array_replace([
+            'nomJeu' => 'Jeu Test', 'prix' => 49.99,
+            'description' => 'Une description suffisamment longue pour le jeu.',
+            'reduction' => 0, 'categorie' => 'RPG',
+            'image' => UploadedFile::fake()->image('jeu.png'),
+        ], $modifications);
     }
 
-    public function test_un_nom_de_jeu_vide_est_refuse(): void
+    public function test_gestionnaire_peut_creer_un_jeu(): void
     {
-        $user = User::factory()->create(['email_verified_at' => now(), 'role' => 'manager']);
+        $manager = User::factory()->create(['role' => User::ROLE_MANAGER]);
+        $this->actingAs($manager)->get(route('jeux.create'))->assertOk();
+        $response = $this->post(route('jeux.store'), $this->donnees());
+        $jeu = Jeu::where('nomJeu', 'Jeu Test')->firstOrFail();
+        $response->assertRedirect(route('jeux.show', $jeu));
+        $this->assertEquals(49.99, $jeu->prix);
+        $this->assertSame('RPG', $jeu->categorie);
+        $this->assertNotNull($jeu->published_at);
+        Storage::disk('public')->assertExists($jeu->image_path);
+    }
 
-        $this->actingAs($user)->post(route('jeux.store'), [
-            'prix' => 99,
-            'description' => 'test fail',
-            'reduction' => 10,
-            'categorie' => 'Horreur',
-        ])->assertSessionHasErrors('nomJeu');
+    public function test_creation_invalide_necrit_rien(): void
+    {
+        $manager = User::factory()->create(['role' => User::ROLE_MANAGER]);
+        $this->actingAs($manager)->post(route('jeux.store'), $this->donnees([
+            'nomJeu' => '', 'prix' => -1, 'description' => 'court',
+            'reduction' => 76, 'categorie' => 'Inconnue', 'image' => null,
+        ]))->assertSessionHasErrors(['nomJeu', 'prix', 'description', 'reduction', 'categorie', 'image']);
+        $this->assertDatabaseCount('jeux', 0);
+        $this->assertSame([], Storage::disk('public')->allFiles());
+    }
 
+    public function test_membre_ne_peut_pas_creer_de_jeu(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'user']))->get(route('jeux.create'))->assertForbidden();
+        $this->post(route('jeux.store'), $this->donnees())->assertForbidden();
+        $this->assertDatabaseCount('jeux', 0);
+        $this->assertSame([], Storage::disk('public')->allFiles());
+    }
+
+    public function test_invite_ne_peut_pas_creer_de_jeu(): void
+    {
+        $this->post(route('jeux.store'), $this->donnees())->assertRedirect(route('login'));
         $this->assertDatabaseCount('jeux', 0);
     }
 
-    public function test_un_utilisateur_peut_pas_creer_de_jeu(): void
+    public function test_gestionnaire_non_verifie_ne_peut_pas_creer_de_jeu(): void
     {
-        $user = User::factory()->create(['email_verified_at' => now(), 'role' => 'user']);
-
-        $this->actingAs($user)->post(route('jeux.store'), [
-            'nomJeu' => 'Jeu teste',
-            'prix' => 99,
-            'description' => 'description teste de 30 mot ou plus car doit passer',
-            'reduction' => 10,
-            'categorie' => 'Horreur',
-            'published_at' => now(),
-            'date_limite_reduction' => '2026-12-12',
-            'image' => UploadedFile::fake()->image('test.png'),
-        ])->assertForbidden();
-
+        $manager = User::factory()->unverified()->create(['role' => User::ROLE_MANAGER]);
+        $this->actingAs($manager)->post(route('jeux.store'), $this->donnees())
+            ->assertRedirect(route('verification.notice'));
         $this->assertDatabaseCount('jeux', 0);
     }
 
-    public function test_un_invite_peut_pas_creer_de_jeu(): void
+    public function test_nom_duplique_est_refuse(): void
     {
-        $this->post(route('jeux.store'), [
-            'nomJeu' => 'Jeu teste',
-            'prix' => 99,
-            'description' => 'description teste de 30 mot ou plus car doit passer',
-            'reduction' => 10,
-            'categorie' => 'Horreur',
-            'published_at' => now(),
-        ])->assertRedirect(route('login'));
-        $this->assertDatabaseCount('jeux', 0);
+        $jeu = Jeu::factory()->create(['nomJeu' => 'Jeu Test']);
+        $avant = $jeu->fresh()->getRawOriginal();
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_MANAGER]))
+            ->post(route('jeux.store'), $this->donnees())->assertSessionHasErrors('nomJeu');
+        $this->assertDatabaseCount('jeux', 1);
+        $this->assertSame($avant, $jeu->fresh()->getRawOriginal());
     }
 }

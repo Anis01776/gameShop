@@ -12,7 +12,7 @@ class AuthentificationTest extends TestCase
 
     public function test_connexion_valide(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => 'user']);
         $this->get(route('login'))->assertOk();
         $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
             ->assertRedirect(route('jeux.index'));
@@ -21,7 +21,7 @@ class AuthentificationTest extends TestCase
 
     public function test_mauvais_mot_de_passe(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => 'user']);
         $avant = $user->fresh()->getRawOriginal();
         $this->post(route('login.store'), ['email' => $user->email, 'password' => 'incorrect'])
             ->assertSessionHasErrors('email');
@@ -37,7 +37,7 @@ class AuthentificationTest extends TestCase
 
     public function test_deconnexion(): void
     {
-        $this->actingAs(User::factory()->create())->post(route('logout'))
+        $this->actingAs(User::factory()->create(['role' => 'user']))->post(route('logout'))
             ->assertRedirect(route('jeux.index'));
         $this->assertGuest();
     }
